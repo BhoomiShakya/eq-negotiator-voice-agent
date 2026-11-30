@@ -1,0 +1,227 @@
+# EQ-Negotiator, as a working app
+
+A talk-to-it implementation of **"EQ-Negotiator: An Emotion-Reasoning LLM Agent in Credit Dialogues"**
+(Liu, Long & Brintrup, arXiv 2503.21080). You speak as a client in debt. The agent hears *how* you
+said it, decides what emotion it should show using the paper's policy, writes its reply in that tone,
+and speaks it with matching prosody. Every step is visible on screen.
+
+![light theme, paper example](docs/screenshot-light.png)
+
+## What happens on each turn
+
+```
+ mic ──► 16 kHz WAV ──► faster-whisper ──► transcript ─────────────────────────┐
+              │                                                                 │
+              └────────► emotion2vec+ ──► client emotion (7 classes) ──┐        │
+                                                                        ▼        ▼
+   last 5 client emotions ──► policy: WSLS table  or  HMM "tough mode" ──► agent emotion
+                                                                        │
+              Claude drafts a neutral reply, then restyles it ◄─────────┘
+                                   │
+                                   ▼
+        text on screen  +  edge-tts speech (rate / pitch / volume set by the emotion)
+```
+
+| Paper | In this app | File |
+|---|---|---|
+| Step 1: emotion recognition (fine-tuned RoBERTa on **text**) | **Typed text:** a fine-tuned DistilRoBERTa on the text, as in the paper. **Voice:** emotion2vec+ on your voice (a deliberate change), plus Whisper for the transcript | `backend/app/recognition.py` |
+| Step 2a: Win-Stay, Lose-Shift payoff table (Table 1) | `PAYOFF`, `EQPolicy.payoff_choice` | `backend/app/policy.py` |
+| Step 2b: HMM, switched on when ≥ 4 of the last 5 client emotions are negative (Tables 2-3) | `EQPolicy.hmm_scores`, `EQPolicy.decide` | `backend/app/policy.py` |
+| Step 3: GPT-4o rewrites the reply in the chosen emotion | Claude drafts, then restyles ("See the original" on every reply) | `backend/app/agent.py` |
+| *(not in the paper)* emotional speech | per-phrase delivery (rate, pitch, loudness, pauses) per emotion on edge-tts, with a browser fallback | `backend/app/tts.py`, `frontend/src/lib/speech.js` |
+
+## Quick start
+
+Needs Python 3.10+ and Node 18+. On this machine the venv and `node_modules` are already installed.
+
+```bash
+cd backend
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # optional: put your ANTHROPIC_API_KEY in it
+cd ../frontend && npm install
+
+cd .. && ./run.sh               # backend :8000 + frontend :5173  ->  open http://localhost:5173
+```
+
+The first start downloads emotion2vec+ base (1.1 GB), Whisper `base.en` (150 MB) and the text emotion
+model (DistilRoBERTa, about 330 MB) into `~/.cache/huggingface`; the header shows "Loading voice
+models…" for a couple of minutes (about 2.5 here). After that the models are ready in about 7 seconds.
+Typed messages need only the small text model, so Type mode is usually available first (a message sent
+before it has loaded gets a "still loading, try again" notice). The venv is about 1.7 GB (PyTorch), so
+budget roughly 3.5 GB of disk.
+
+Without a key or login the app still runs end to end using a small built-in reply engine (header pill:
+*Offline replies*). For real replies there are two options:
+
+- **API key:** put `ANTHROPIC_API_KEY` in `backend/.env`.
+- **No API key (team / group Claude plan):** put `LLM_PROVIDER=cli` in `backend/.env`. Each reply then
+  runs through the `claude` command-line tool (`claude -p`) using the account it is logged in with, so
+  `claude` must be installed and logged in (run `claude` once in a terminal to check). Pick the model with
+  `ANTHROPIC_MODEL` (for example `claude-sonnet-5-5`). This uses your plan's quota, and each call takes a few
+  seconds, because it starts a process. See *Latency* below.
+
+## Using it
+
+- **Voice:** tap the mic (or press <kbd>Space</kbd>), speak, then tap again. With *Auto-stop* on it
+  also stops after a pause. Tapping the mic while the agent is talking interrupts it.
+- **Type:** just type. The client's emotion is detected from your words (the badge under your message
+  shows it, with the model's confidence); you don't choose it. This is the quickest way to watch the
+  policy work. The API's `emotion` field is optional: leave it out to detect, or send one to force it
+  (the scripted paper example does this, because it replays the paper's own labels).
+- **Paper example:** replays the 8 client turns of the paper's Figure 3. The agent should answer
+  *sadness, neutral, surprise, surprise, anger, disgust, disgust, joy*, which is what the paper shows
+  and what `tests/test_policy.py` asserts.
+- **Tough mode** switch: turns the HMM policy off so you can compare against WSLS alone.
+- **Right-hand side:** which policy decided this turn, the client's last five emotions, the HMM's
+  score for every option, and the client-vs-agent emotion timeline (hover it, or open *Table view*).
+- URL options: `?demo=1` (autoplay the example, silently), `&turns=5` (stop after N turns),
+  `&theme=dark|light`.
+
+![dark theme, tough mode](docs/screenshot-dark-tough-mode.png)
+
+## How an emotion becomes a voice
+
+**What the free engine can and cannot do.** The Edge speech service behind edge-tts accepts one rate,
+pitch and volume per request. It *rejects* Azure's emotion styles (`mstts:express-as`), and also
+`<break>`, `<emphasis>` and pitch contours (each returns "no audio"; tested with edge-tts 7.3.1). So
+there is no "sad voice" to switch on. The emotion has to come from *how the reply is delivered*.
+
+A real caller's delivery moves within a sentence, so the reply is not spoken with one flat setting:
+
+1. The reply is split into phrases: sentences, and long sentences at commas.
+2. Each phrase gets its own rate / pitch following the emotion's contour (below), and every question
+   lifts a little in any mood.
+3. Loudness is applied to the audio itself (the service's volume setting moved anger vs sadness by only
+   about 1 dB): each phrase is levelled, then the emotion's volume becomes real gain.
+4. The phrases are joined with pauses of our own (longer for sadness and disgust, shorter for anger) into
+   one WAV. Code: `backend/app/tts.py`.
+
+| Emotion | Base delivery (rate · pitch · volume) | Contour across the reply |
+|---|---|---|
+| Joy | +8% · +6 Hz · +5% | brighter at the start, lifts on `!` and `?` |
+| Sadness | −14% · −6 Hz · −8% | each phrase lower, slower and quieter; long pauses; trails off |
+| Anger (firm) | +6% · −3 Hz · +12% | louder, short phrases clipped and a touch faster, firm drop at the end |
+| Fear | +6% · +4 Hz · −4% | uneven pitch, quicker and quieter as it goes |
+| Surprise | +10% · +10 Hz · +5% | starts high and quick, then settles |
+| Disgust | −8% · −8 Hz · 0 | drags and drops, slow pauses |
+| Neutral | 0 · 0 · 0 | flat (only questions lift) |
+
+Measured on the live service for one three-sentence reply: anger −17.5 dB vs sadness −24.7 dB (it was
+about 1.6 dB before), sadness takes 9.8 s vs 7.1 s for surprise, and sadness falls from 191 Hz to
+180 Hz across the reply. **These are measurements, not a listening test.** The result is still the same
+neural voice with moving pitch, pace and volume, so it will not sound like a person who is truly crying
+or shouting; that needs an expressive TTS model or a cloud voice with emotion styles. All the numbers
+are at the top of `tts.py` to tune by ear.
+
+The words change too: the restyle prompt gives each emotion a tone (e.g. anger = "firm, measured
+frustration… calm and professional") and forbids insults, threats and shaming. The base numbers go
+to the browser's own speech synthesis if edge-tts is unreachable.
+
+## Choices I made where the paper is silent
+
+These are the places a reader of the paper would otherwise assume something. Each is labelled
+`ASSUMPTION` in `backend/app/policy.py`.
+
+1. **Voice and text.** The paper classifies text. For spoken turns you asked for emotion2vec+, which
+   classifies speech, so the transcript is used for the reply and the *voice* for the emotion.
+   emotion2vec+'s 9 labels are mapped onto the paper's 7 (`other` and `<unk>` are dropped). For typed
+   turns the *text* is classified, with `j-hartmann/emotion-english-distilroberta-base`, whose labels
+   already are the paper's 7. It is not the paper's own model (that one is not published), so expect
+   some disagreement with the paper's labels: on the 8 client turns of Figure 3 plus one neutral
+   question it agreed on 5 of 9, and Claude used as a classifier agreed on 6 of 9. Most disagreements
+   are between two negative emotions (anger vs. disgust); the clearest misses were the hopeful
+   "my credit can bounce back?" read as anger and "New chapter unlocked!" read as neutral.
+2. **The bias weights w(e) are not published.** I used anger 3.5, disgust 3.0, sadness 1.0, surprise 1.0,
+   neutral 1.0, fear 0.6, joy 0.5, chosen so the policy reproduces the paper's own Figure 3 (the one
+   published result to anchor on). They are my numbers, not the authors'. With no bias at all the HMM
+   just mirrors the client (there is a test showing this).
+3. **Ties in the payoff table** (e.g. anger → surprise *or* neutral, both score 2) go to the first in
+   the paper's column order, which matches every WSLS turn in Figure 3.
+4. **The HMM needs a full 5-turn window.** Figure 3 shows turn 4 still on WSLS even though four
+   negatives have already occurred; the HMM first appears at turn 5.
+5. **Two rows sum to 1.05** in the paper's Tables 2 and 3 (Surprise, Disgust). Rows are renormalised.
+6. **Online learning is not implemented.** The paper says the matrices are updated by maximum
+   likelihood; no procedure is given, so the published starting values stay fixed.
+7. **Claude instead of GPT-4o** for the reply. The default is `claude-opus-5-5` at low effort.
+
+## Things worth knowing
+
+- **Confidence is not calibrated.** emotion2vec+ returns very peaked scores (≈0 or ≈1), so "100%"
+  means "the model is sure", not "it is right". It was trained mostly on acted speech, in English and
+  Chinese, and judges one utterance with no context, so sarcasm and flat delivery fool it. macOS `say`
+  reads as neutral; the model's own sample clip reads as anger.
+- **Voice and words are combined.** Because emotion2vec+ hears *delivery*, a calm voice saying "I'm sick of
+  getting ripped off!" comes back as `neutral` at ~100% (0 of the 8 calmly spoken Figure 3 lines were
+  recognised). So for spoken turns the words are also run through the text model and the two readings are
+  blended (`emotions.fuse`): when the voice sounds neutral the words decide, when it sounds emotional it
+  leads. On those 8 lines this takes agreement with the paper's labels from 0/8 to 4/8, which equals the
+  text model alone, because that clip has no vocal emotion to add. The weights are my judgement, not
+  tuned on real emotional speech. The UI shows both readings ("voice sounded neutral · words read as
+  anger") and the log records them. Turn it off with `EMOTION_FUSION=0`.
+- **A quirk the paper has too.** In Figure 3's last tough-mode turn the client is surprised and
+  hopeful ("you mean my credit can bounce back?") and the agent answers with disgust, because the
+  HMM is still active. This app reproduces it faithfully. A real system would want a de-escalation rule.
+- **Latency.** Two LLM calls plus synthesis is a few seconds on Opus. For snappier voice set
+  `ANTHROPIC_MODEL=claude-haiku-5-5` and/or `RESPONSE_MODE=single`. Through the CLI (`LLM_PROVIDER=cli`) a
+  call costs about 3 s of process startup plus the model's writing time, so a two-stage turn on Sonnet
+  measured roughly 7 s; `RESPONSE_MODE=single` roughly halves it (and then there is no separate original
+  to show under "See the original").
+- **How the CLI is invoked.** `claude -p` with no built-in tools, no MCP servers, no slash commands, no
+  hooks, no session saved to disk, and a neutral working directory. Without that it loads your whole
+  setup (about 80k tokens of plugins and connectors) on every call.
+- **Refusal fallback.** Claude calls opt into the server-side refusal fallback (beta). If the API
+  rejects the parameter the app retries without it; set `ANTHROPIC_FALLBACKS=0` to disable it.
+- **Privacy.** Audio never leaves your machine (Whisper, emotion2vec+ and the text emotion model all run locally). The transcript goes
+  to Anthropic if you set a key or use the CLI. The reply text goes to Microsoft for speech unless you set
+  `TTS_ENGINE=browser`.
+- **Research demo only.** Debt-collection rules in most places restrict tone and conduct. Do not point this
+  at real debtors.
+
+## Configuration
+
+Everything is optional; see `backend/.env.example`.
+
+| Variable | Default | |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | – | no key → offline reply engine (unless `LLM_PROVIDER=cli`) |
+| `LLM_PROVIDER` | `auto` | `auto` \| `anthropic` \| `cli` (use the logged-in `claude` CLI, no key) \| `template` |
+| `CLAUDE_CLI_PATH` | `claude` | only for `LLM_PROVIDER=cli`, if `claude` is not on the PATH |
+| `ANTHROPIC_MODEL` / `ANTHROPIC_EFFORT` | `claude-opus-5-5` / `low` | also the model the CLI is asked for |
+| `RESPONSE_MODE` | `two_stage` | `single` = one call, faster |
+| `TEXT_EMOTION_MODEL` | `j-hartmann/emotion-english-distilroberta-base` | reads the emotion of typed text and of the words in spoken turns; any HuggingFace text classifier that outputs the 7 labels (anger, disgust, fear, joy, neutral, sadness, surprise) works |
+| `EMOTION_FUSION` | `1` | spoken turns: blend the voice reading with the words' reading; `0` = voice only |
+| `EMOTION2VEC_MODEL` | `emotion2vec/emotion2vec_plus_base` | `…_large` is the bigger, slower variant |
+| `WHISPER_MODEL` / `WHISPER_LANGUAGE` | `base.en` / `en` | multilingual model + empty language = auto-detect |
+| `TTS_ENGINE` / `TTS_VOICE` | `edge` / `en-US-AriaNeural` | `browser` = fully local speech |
+
+## API
+
+| | |
+|---|---|
+| `GET /api/health` | model, LLM and TTS status |
+| `POST /api/turn/audio` | multipart: `audio` (16-bit WAV), `session_id`, `hmm_enabled` → transcript, emotion, policy decision, reply |
+| `POST /api/turn/text` | JSON: `session_id`, `text`, `emotion`, `hmm_enabled` → same shape |
+| `POST /api/tts` | JSON: `text`, `emotion` → `audio/mpeg` |
+
+Errors are `{"detail": {"code", "message"}}`, e.g. `no_speech` (422), `models_loading` (503).
+
+## Tests
+
+```bash
+cd backend && .venv/bin/python -m pytest      # 125 tests, ~1 s, no network or models needed
+```
+
+They pin the policy to the paper's Figure 3 trace, the table values and the trigger rule; check the API
+contract; and run the Claude code paths against a fake client and a fake `claude` subprocess (draft →
+restyle, fallback retry, refusal, bad-key / not-logged-in / timeout degradation). The real models, edge-tts and the browser UI were exercised by hand.
+
+## Layout
+
+```
+backend/app/   config · emotions (7-class space, emotion2vec+ mapping) · policy (the paper)
+               recognition (Whisper + emotion2vec+) · agent (Claude API / claude CLI / offline) · tts · session · main (FastAPI)
+backend/tests/ policy, API, agent
+frontend/src/  App · components/ (Conversation, Composer, PolicyPanel, Timeline, …) · hooks/useRecorder
+               lib/ (api, wav 16 kHz encoder, speech, demo script)
+```

@@ -1,0 +1,26 @@
+# --- web ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+
+# --- LLM (Step 3: emotional restyling) ---
+anthropic>=1.0
+
+# --- TTS (emotion -> delivery: per-phrase prosody, spliced into one WAV) ---
+edge-tts>=6.1.12
+av>=12                     # PyAV: decodes the MP3 clips so they can be joined (also pulled in by faster-whisper)
+
+# --- speech and text understanding ---
+faster-whisper>=1.0        # local ASR (transcript shown on screen)
+funasr>=1.1                # runs emotion2vec+
+modelscope>=1.14           # funasr model hub
+transformers>=4.40         # runs the text emotion model (typed text, and the words of spoken turns)
+huggingface_hub>=0.24
+torch>=2.2
+torchaudio>=2.2
+numpy
+
+# --- tests ---
+pytest>=8
+httpx>=0.27
