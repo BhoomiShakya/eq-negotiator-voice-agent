@@ -1,11 +1,15 @@
 import { meta } from "../lib/emotions.js";
 
-// Emotion is never colour alone: every badge carries an emoji and the emotion's name.
+// A small dot in the emotion's own hue. It always sits next to the emotion's name, so colour is never the only cue.
+export function EmotionDot({ emotion }) {
+  return <i className="emo-dot" style={{ "--emo": `var(--e-${emotion})` }} aria-hidden="true" />;
+}
+
 export default function EmotionBadge({ emotion, confidence, prefix }) {
   const m = meta(emotion);
   return (
     <span className="chip" style={{ "--emo": `var(--e-${emotion})` }}>
-      <span aria-hidden="true">{m.emoji}</span>
+      <EmotionDot emotion={emotion} />
       <span>
         {prefix ? `${prefix} ` : ""}
         {m.label}

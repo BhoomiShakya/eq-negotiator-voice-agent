@@ -17,6 +17,7 @@ in `Reply.warning`, which the UI shows.
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 import logging
 import os
@@ -47,7 +48,10 @@ DRAFT_SYSTEM = """You are the voice of a debt-settlement helpline run by a lende
 
 How to reply:
 - Answer the client's latest message directly, accurately and practically.
-- Use at most three short sentences. Your words are read aloud, so write for the ear.
+- Keep it short: one or two short sentences, about 30 words at most. Your words are read aloud, so write for the ear.
+- Make it a conversation. Where it fits, end with one short, easy question that invites the client to answer in a few words. Ask only one question, and never give a list of options or several suggestions at once.
+- Do not repeat back everything the client just said, and do not open with the same phrase every turn.
+- If the client hints at hurting themselves, put their safety first: one caring sentence and a mention of a local crisis line. Otherwise do not mention crisis lines.
 - Stay general. Never invent balances, fees, interest rates, deadlines or legal claims. Point to the next sensible step.
 - Plain text only: no markdown, lists, emojis or stage directions."""
 
@@ -55,14 +59,26 @@ RESTYLE_SYSTEM = """You rewrite a debt-helpline agent's reply so that its emotio
 
 Rules:
 - Keep every fact, recommendation and caveat of the original. Do not add new facts.
-- Keep about the same length (at most three short sentences). It will be read aloud.
+- Keep about the same length or shorter (one or two short sentences, about 30 words at most). Keep a closing short question if the original has one. It will be read aloud.
 - Show the emotion through word choice and rhythm. Do not name the emotion, and add no emojis, markdown or stage directions.
 - Never insult, threaten, shame or shout at the client. Firm or displeased is fine; abusive or intimidating is not.
 Reply with the rewritten text only."""
 
 SINGLE_ADDENDUM = """
 
-Tone: deliver the reply in a {tone} voice. Show it through word choice and rhythm without naming the emotion. Firm or displeased is fine; never insult, threaten or shame the client."""
+Tone: deliver the reply in a {tone} voice. Show it through word choice and rhythm without naming the emotion. Firm or displeased is fine; never insult, threaten or shame the client. Stay within the length limit above: one or two short sentences."""
+
+EMOTION_SYSTEM = """You label the emotion a customer expresses in one message to a debt-settlement or customer-service helpline.
+Choose exactly one of: joy, sadness, anger, fear, surprise, disgust, neutral.
+- joy: happy, excited, relieved, grateful, proud
+- sadness: hopeless, ashamed, discouraged, grieving
+- anger: irritated, frustrated, insulted, hostile, demanding
+- fear: anxious, worried, scared, panicking
+- surprise: astonished or taken aback, including pleasantly
+- disgust: revulsion or contempt at something unfair, shameful or predatory
+- neutral: no clear emotion - a greeting, a plain question or a plain statement of fact
+A question is neutral unless the wording itself carries emotion. Judge the feeling expressed, not the topic.
+Reply with the single lowercase label and nothing else."""
 
 _MARKDOWN = re.compile(r"[*_`#>]+")
 
@@ -149,6 +165,10 @@ class _ClaudeAgent:
 
     async def _complete(self, system: str, messages: list[dict]) -> str:
         raise NotImplementedError
+
+    async def classify_emotion(self, text: str) -> str:
+        """The emotion in `text` as the single word the model answers with (parsed by emotions.from_llm_label)."""
+        return await self._complete(EMOTION_SYSTEM, [{"role": "user", "content": text}])
 
     async def reply(self, history: list[dict], user_text: str, emotion: str, mode: str) -> Reply:
         convo = [*history[-10:], {"role": "user", "content": user_text}]
@@ -308,6 +328,27 @@ def build_agent(settings: Settings) -> Agent:
     if provider == "anthropic" or (provider == "auto" and has_credentials):
         return AnthropicAgent(settings)
     return TemplateAgent()
+
+
+def build_emotion_classifier(settings: Settings, reply_agent: Agent) -> _ClaudeAgent | None:
+    """The Claude client that reads emotion in text, or None to use only the local model.
+
+    It talks to Claude the same way the replies do (the claude CLI or the API) but with a small, quick
+    model and a short timeout, so a slow call cannot hold up a turn for long.
+    """
+    engine = settings.text_emotion_engine.lower()
+    if engine == "local" or not isinstance(reply_agent, _ClaudeAgent):
+        if engine == "llm" and not isinstance(reply_agent, _ClaudeAgent):
+            log.warning("TEXT_EMOTION_ENGINE=llm but there is no Claude connection (see LLM_PROVIDER); using the local model")
+        return None
+    config = dataclasses.replace(
+        settings,
+        anthropic_model=settings.text_emotion_llm_model,
+        llm_timeout_s=settings.text_emotion_llm_timeout_s,
+        # a one-word answer needs no extra thinking; the CLI is told so, the API call is left at its default
+        anthropic_effort="low" if isinstance(reply_agent, ClaudeCLIAgent) else "",
+    )
+    return type(reply_agent)(config)
 
 
 def _explain(exc: Exception) -> str:

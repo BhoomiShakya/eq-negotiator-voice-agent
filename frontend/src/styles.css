@@ -1,6 +1,6 @@
 /* ---------- tokens ----------
    Palette: the validated reference palette (blue = You, orange = Agent), surfaces and ink from the
-   same system. Each emotion has its own hue, always paired with an emoji + a name (never colour alone). */
+   same system. Each emotion has its own hue, always paired with a name (never colour alone). */
 :root {
   color-scheme: light;
   --bg: #f6f5f1;
@@ -121,7 +121,7 @@ button { cursor: pointer; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand__mark {
-  width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 22px;
+  width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--ink);
   background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
 }
 .brand h1 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
@@ -172,7 +172,7 @@ button { cursor: pointer; }
 .row { display: flex; gap: 10px; align-items: flex-end; animation: rise 0.28s ease both; }
 .row--client { justify-content: flex-end; }
 .avatar {
-  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 16px;
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 650; letter-spacing: 0.03em; color: var(--ink-2);
   background: color-mix(in srgb, var(--agent) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--agent) 30%, transparent);
 }
 .bubble { max-width: min(560px, 84%); padding: 12px 15px; border-radius: 18px; }
@@ -195,6 +195,7 @@ button { cursor: pointer; }
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
   background: color-mix(in srgb, var(--emo) 15%, var(--surface)); border: 1px solid color-mix(in srgb, var(--emo) 40%, transparent);
 }
+.emo-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--emo, var(--ink-3)); }
 .chip__pct { color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums; }
 .mode-tag { font-size: 12px; color: var(--ink-2); padding: 3px 9px; border-radius: 999px; background: var(--surface-2); }
 .mode-tag--tough { color: var(--ink); background: color-mix(in srgb, var(--e-anger) 14%, var(--surface)); }
@@ -284,14 +285,16 @@ button { cursor: pointer; }
 .mode { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 14px; background: var(--surface-2); border: 1px solid transparent; }
 .mode strong { display: block; font-size: 14.5px; }
 .mode span:not(.mode__icon) { font-size: 12.5px; color: var(--ink-2); }
-.mode__icon { font-size: 22px; }
+.mode__icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); }
+.mode--tough .mode__icon { color: var(--e-anger); border-color: color-mix(in srgb, var(--e-anger) 35%, transparent); }
 .mode--tough { background: color-mix(in srgb, var(--e-anger) 11%, var(--surface)); border-color: color-mix(in srgb, var(--e-anger) 35%, transparent); }
 .window { display: flex; gap: 8px; margin-top: 14px; }
 .slot {
-  flex: 1; aspect-ratio: 1; max-width: 52px; display: grid; place-items: center; font-size: 20px; border-radius: 13px;
+  flex: 1; aspect-ratio: 1; max-width: 52px; display: grid; place-items: center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); border-radius: 13px;
   background: var(--surface-2); border: 2px solid transparent; transition: border-color 0.2s, background 0.2s;
 }
-.slot--neg { border-color: var(--e-anger); background: color-mix(in srgb, var(--e-anger) 10%, var(--surface)); }
+.slot--filled { background: color-mix(in srgb, var(--emo) 14%, var(--surface)); }
+.slot--neg { border-color: var(--e-anger); }
 .slot--empty { border: 2px dashed var(--hair); background: transparent; }
 .caption { margin-top: 9px; font-size: 12.5px; color: var(--ink-2); }
 .reason { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-2); }
@@ -299,6 +302,7 @@ button { cursor: pointer; }
 .scores { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 6px; }
 .scores h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
 .scores h3 small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+.score__name { display: inline-flex; align-items: center; gap: 7px; }
 .score { display: grid; grid-template-columns: 92px 1fr 38px; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
 .score.is-chosen { color: var(--ink); font-weight: 600; }
 .score__bar { height: 8px; border-radius: 4px; background: var(--wash); overflow: hidden; }
@@ -340,7 +344,7 @@ button { cursor: pointer; }
 }
 .tl-tip strong { display: block; margin-bottom: 4px; }
 .tl-tip__row { display: flex; align-items: center; gap: 6px; color: var(--ink-2); white-space: nowrap; }
-.tl-tip__row b { color: var(--ink); font-weight: 650; }
+.tl-tip__row b { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 650; }
 .tl-table { margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
 .tl-table summary { cursor: pointer; width: fit-content; }
 .tl-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }

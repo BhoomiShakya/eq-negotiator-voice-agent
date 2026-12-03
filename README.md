@@ -24,7 +24,7 @@ and speaks it with matching prosody. Every step is visible on screen.
 
 | Paper | In this app | File |
 |---|---|---|
-| Step 1: emotion recognition (fine-tuned RoBERTa on **text**) | **Typed text:** a fine-tuned DistilRoBERTa on the text, as in the paper. **Voice:** emotion2vec+ on your voice (a deliberate change), plus Whisper for the transcript | `backend/app/recognition.py` |
+| Step 1: emotion recognition (fine-tuned RoBERTa on **text**) | **Typed text:** Claude Haiku reads the emotion (a deliberate change: the paper's own RoBERTa is not published, and the off-the-shelf DistilRoBERTa I tried first was wrong too often), with that local DistilRoBERTa as the fallback. **Voice:** emotion2vec+ on your voice, blended with a reading of the words, plus Whisper for the transcript | `backend/app/agent.py`, `backend/app/recognition.py`, `backend/app/emotions.py` |
 | Step 2a: Win-Stay, Lose-Shift payoff table (Table 1) | `PAYOFF`, `EQPolicy.payoff_choice` | `backend/app/policy.py` |
 | Step 2b: HMM, switched on when ≥ 4 of the last 5 client emotions are negative (Tables 2-3) | `EQPolicy.hmm_scores`, `EQPolicy.decide` | `backend/app/policy.py` |
 | Step 3: GPT-4o rewrites the reply in the chosen emotion | Claude drafts, then restyles ("See the original" on every reply) | `backend/app/agent.py` |
@@ -47,9 +47,10 @@ cd .. && ./run.sh               # backend :8000 + frontend :5173  ->  open http:
 The first start downloads emotion2vec+ base (1.1 GB), Whisper `base.en` (150 MB) and the text emotion
 model (DistilRoBERTa, about 330 MB) into `~/.cache/huggingface`; the header shows "Loading voice
 models…" for a couple of minutes (about 2.5 here). After that the models are ready in about 7 seconds.
-Typed messages need only the small text model, so Type mode is usually available first (a message sent
-before it has loaded gets a "still loading, try again" notice). The venv is about 1.7 GB (PyTorch), so
-budget roughly 3.5 GB of disk.
+With Claude connected, Type mode works as soon as the server is up (Claude reads the emotion). The small
+text model is only the fallback for when a Claude call fails, or the only reader when there is no Claude
+connection; a message sent before it has loaded gets a "still loading, try again" notice. The venv is
+about 1.7 GB (PyTorch), so budget roughly 3.5 GB of disk.
 
 Without a key or login the app still runs end to end using a small built-in reply engine (header pill:
 *Offline replies*). For real replies there are two options:
@@ -66,7 +67,7 @@ Without a key or login the app still runs end to end using a small built-in repl
 - **Voice:** tap the mic (or press <kbd>Space</kbd>), speak, then tap again. With *Auto-stop* on it
   also stops after a pause. Tapping the mic while the agent is talking interrupts it.
 - **Type:** just type. The client's emotion is detected from your words (the badge under your message
-  shows it, with the model's confidence); you don't choose it. This is the quickest way to watch the
+  shows it); you don't choose it. This is the quickest way to watch the
   policy work. The API's `emotion` field is optional: leave it out to detect, or send one to force it
   (the scripted paper example does this, because it replays the paper's own labels).
 - **Paper example:** replays the 8 client turns of the paper's Figure 3. The agent should answer
@@ -126,18 +127,25 @@ These are the places a reader of the paper would otherwise assume something. Eac
 1. **Voice and text.** The paper classifies text. For spoken turns you asked for emotion2vec+, which
    classifies speech, so the transcript is used for the reply and the *voice* for the emotion.
    emotion2vec+'s 9 labels are mapped onto the paper's 7 (`other` and `<unk>` are dropped). For typed
-   turns the *text* is classified, with `j-hartmann/emotion-english-distilroberta-base`, whose labels
-   already are the paper's 7. It is not the paper's own model (that one is not published), so expect
-   some disagreement with the paper's labels: on the 8 client turns of Figure 3 plus one neutral
-   question it agreed on 5 of 9, and Claude used as a classifier agreed on 6 of 9. Most disagreements
-   are between two negative emotions (anger vs. disgust); the clearest misses were the hopeful
-   "my credit can bounce back?" read as anger and "New chapter unlocked!" read as neutral.
+   turns the *text* is classified, and the paper's own RoBERTa is not published. I first used an
+   off-the-shelf DistilRoBERTa (`j-hartmann/emotion-english-distilroberta-base`, whose labels already are
+   the paper's 7), and real use showed it was not good enough: it read "i how are you?" as surprise 90%
+   and angry complaints as surprise or disgust. On 40 realistic helpline messages (`backend/eval`) it was
+   right 78% of the time; **Claude Haiku, asked for one of the 7 labels, was right about 95%** (92-98% over
+   five runs) and always made the right negative/not-negative call (the local model: 95%). So Claude reads
+   typed text and the words of spoken turns, and the local model is only the fallback. Caveats: the
+   test set is small, I wrote its labels myself, and Claude gives one label with no probability (so
+   the UI shows no percentage for it). The cost is one more Claude call per message, about 2.6 s.
+   Set `TEXT_EMOTION_ENGINE=local` to go back to the local model only.
 2. **The bias weights w(e) are not published.** I used anger 3.5, disgust 3.0, sadness 1.0, surprise 1.0,
    neutral 1.0, fear 0.6, joy 0.5, chosen so the policy reproduces the paper's own Figure 3 (the one
    published result to anchor on). They are my numbers, not the authors'. With no bias at all the HMM
    just mirrors the client (there is a test showing this).
 3. **Ties in the payoff table** (e.g. anger → surprise *or* neutral, both score 2) go to the first in
-   the paper's column order, which matches every WSLS turn in Figure 3.
+   the paper's column order, which matches every WSLS turn in Figure 3. One exception of mine: a
+   *negative* client emotion never gets joy out of a tie. The disgust row ties joy, disgust and neutral,
+   and plain column order sent a disgusted customer a cheerful reply; it now gets disgust (the pairing
+   Figure 3 shows for turn 6). No Figure 3 WSLS turn involves that tie.
 4. **The HMM needs a full 5-turn window.** Figure 3 shows turn 4 still on WSLS even though four
    negatives have already occurred; the HMM first appears at turn 5.
 5. **Two rows sum to 1.05** in the paper's Tables 2 and 3 (Surprise, Disgust). Rows are renormalised.
@@ -166,7 +174,8 @@ These are the places a reader of the paper would otherwise assume something. Eac
   `ANTHROPIC_MODEL=claude-haiku-5-5` and/or `RESPONSE_MODE=single`. Through the CLI (`LLM_PROVIDER=cli`) a
   call costs about 3 s of process startup plus the model's writing time, so a two-stage turn on Sonnet
   measured roughly 7 s; `RESPONSE_MODE=single` roughly halves it (and then there is no separate original
-  to show under "See the original").
+  to show under "See the original"). Reading the emotion with Claude adds one more call to every typed
+  or spoken turn (about 2.6 s with Haiku), so a typed turn takes about 6 s in single mode.
 - **How the CLI is invoked.** `claude -p` with no built-in tools, no MCP servers, no slash commands, no
   hooks, no session saved to disk, and a neutral working directory. Without that it loads your whole
   setup (about 80k tokens of plugins and connectors) on every call.
@@ -189,11 +198,13 @@ Everything is optional; see `backend/.env.example`.
 | `CLAUDE_CLI_PATH` | `claude` | only for `LLM_PROVIDER=cli`, if `claude` is not on the PATH |
 | `ANTHROPIC_MODEL` / `ANTHROPIC_EFFORT` | `claude-opus-5-5` / `low` | also the model the CLI is asked for |
 | `RESPONSE_MODE` | `two_stage` | `single` = one call, faster |
-| `TEXT_EMOTION_MODEL` | `j-hartmann/emotion-english-distilroberta-base` | reads the emotion of typed text and of the words in spoken turns; any HuggingFace text classifier that outputs the 7 labels (anger, disgust, fear, joy, neutral, sadness, surprise) works |
+| `TEXT_EMOTION_ENGINE` | `auto` | who reads the emotion of typed text and of the words in spoken turns: `llm` (Claude), `local`, or `auto` (Claude when replies use Claude, else local) |
+| `TEXT_EMOTION_LLM_MODEL` / `TEXT_EMOTION_LLM_TIMEOUT_S` | `claude-haiku-5-5` / `15` | the Claude model for that, and how long to wait before using the local model for that message |
+| `TEXT_EMOTION_MODEL` | `j-hartmann/emotion-english-distilroberta-base` | the local fallback reader; any HuggingFace text classifier that outputs the 7 labels (anger, disgust, fear, joy, neutral, sadness, surprise) works |
 | `EMOTION_FUSION` | `1` | spoken turns: blend the voice reading with the words' reading; `0` = voice only |
 | `EMOTION2VEC_MODEL` | `emotion2vec/emotion2vec_plus_base` | `…_large` is the bigger, slower variant |
 | `WHISPER_MODEL` / `WHISPER_LANGUAGE` | `base.en` / `en` | multilingual model + empty language = auto-detect |
-| `TTS_ENGINE` / `TTS_VOICE` | `edge` / `en-US-AriaNeural` | `browser` = fully local speech |
+| `TTS_ENGINE` / `TTS_VOICE` | `edge` / `en-IN-NeerjaNeural` | `browser` = fully local speech |
 
 ## API
 
@@ -209,7 +220,8 @@ Errors are `{"detail": {"code", "message"}}`, e.g. `no_speech` (422), `models_lo
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python -m pytest      # 125 tests, ~1 s, no network or models needed
+cd backend && .venv/bin/python -m pytest      # 162 tests, ~1 s, no network or models needed
+cd backend && PYTHONPATH=. .venv/bin/python eval/text_emotion_eval.py   # emotion readers on 40 labelled messages (needs the models and Claude)
 ```
 
 They pin the policy to the paper's Figure 3 trace, the table values and the trigger rule; check the API

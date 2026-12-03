@@ -1,7 +1,7 @@
 """FastAPI app: one POST per conversational turn, plus health and TTS.
 
     voice turn : audio --> faster-whisper (words) + emotion2vec+ (emotion)
-    typed turn : text  --> RoBERTa text classifier (emotion)   [or a caller-supplied emotion]
+    typed turn : text  --> Claude reads the emotion (local RoBERTa as fallback)   [or a caller-supplied emotion]
                       |
                       v
         policy (WSLS or HMM)  -->  agent emotion
@@ -24,9 +24,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import tts
-from .agent import TemplateAgent, build_agent, generate_reply
+from .agent import TemplateAgent, build_agent, build_emotion_classifier, generate_reply
 from .config import PROJECT_DIR, settings
-from .emotions import EmotionName, EmotionResult, from_manual, fuse
+from .emotions import EmotionName, EmotionResult, from_llm_label, from_manual, fuse
 from .policy import EQPolicy
 from .recognition import AudioError, ModelNotReady, NoSpeechError, TextEmotionAnalyzer, VoiceAnalyzer
 from .session import Session, SessionStore
@@ -40,6 +40,19 @@ policy = EQPolicy()
 sessions = SessionStore()
 agent = build_agent(settings)
 offline_agent = TemplateAgent()
+emotion_llm = build_emotion_classifier(settings, agent)  # Claude reading emotion in text; None = local model only
+
+
+async def read_text_emotion(text: str) -> EmotionResult:
+    """The emotion in `text`: Claude first (much better on conversational messages than the local model),
+    the local model if Claude is not configured or this call fails. Raises ModelNotReady only when no
+    reader is available at all."""
+    if emotion_llm is not None:
+        try:
+            return from_llm_label(await emotion_llm.classify_emotion(text))
+        except Exception as exc:  # timeout, CLI not logged in, off-script answer...: use the local model
+            log.warning("Claude emotion reading failed (%s: %s); using the local model for this message", type(exc).__name__, exc)
+    return await asyncio.to_thread(text_analyzer.classify, text)
 
 
 @asynccontextmanager
@@ -142,6 +155,10 @@ async def health() -> dict:
         "warming": analyzer.warming,
         "voice": {name: state.to_dict() for name, state in analyzer.state.items()},
         "text_emotion": text_analyzer.state.to_dict(),
+        "text_emotion_engine": {
+            "engine": "llm" if emotion_llm is not None else "local",
+            "model": settings.text_emotion_llm_model if emotion_llm is not None else settings.text_emotion_model,
+        },
         "emotion_fusion": settings.emotion_fusion,
         "llm": {
             "provider": agent.name.split(":", 1)[0],  # anthropic | claude-cli | template
@@ -181,7 +198,7 @@ async def turn_audio(
         # text model has not finished loading yet, quietly use the voice reading alone.
         t0 = time.perf_counter()
         try:
-            text_reading = await asyncio.to_thread(text_analyzer.classify, voice.transcript)
+            text_reading = await read_text_emotion(voice.transcript)
         except ModelNotReady:
             text_reading = None
         if text_reading is not None:
@@ -204,7 +221,7 @@ async def turn_text(req: TextTurn) -> dict:
     else:
         t0 = time.perf_counter()
         try:
-            client = await asyncio.to_thread(text_analyzer.classify, text)
+            client = await read_text_emotion(text)
         except ModelNotReady as exc:
             if text_analyzer.warming:
                 raise fail(503, "models_loading", "The emotion model is still loading - try again in a moment.") from exc

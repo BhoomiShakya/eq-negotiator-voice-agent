@@ -279,7 +279,7 @@ export default function App() {
 
       <footer className="foot">
         Research demo of <em>EQ-Negotiator: An Emotion-Reasoning LLM Agent in Credit Dialogues</em> (Liu, Long &amp; Brintrup, 2025). Voice emotion by
-        emotion2vec+, text emotion by DistilRoBERTa. Not for use on real debtors.
+        emotion2vec+, text emotion read by Claude. Not for use on real debtors.
       </footer>
     </div>
   );

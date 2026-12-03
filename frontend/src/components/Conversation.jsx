@@ -1,6 +1,15 @@
 import { memo, useEffect, useRef } from "react";
 import EmotionBadge from "./EmotionBadge.jsx";
 import { Icon } from "./Icon.jsx";
+import { confidenceToShow } from "../lib/emotions.js";
+
+function Avatar() {
+  return (
+    <div className="avatar" aria-hidden="true">
+      EQ
+    </div>
+  );
+}
 
 function SpeakingBars() {
   return (
@@ -17,6 +26,7 @@ function SpeakingBars() {
 const SOURCE_NOTE = {
   voice: "heard by emotion2vec+",
   text: "read from the text",
+  llm: "read from the text by Claude",
   manual: "scripted emotion (paper example)",
 };
 
@@ -35,7 +45,7 @@ function ClientBubble({ client }) {
         <p>{client.text}</p>
         {client.emotion && (
           <div className="meta">
-            <EmotionBadge emotion={client.emotion} confidence={client.source === "manual" ? null : client.confidence} />
+            <EmotionBadge emotion={client.emotion} confidence={confidenceToShow(client)} />
             <span className="meta__note">{sourceNote(client)}</span>
           </div>
         )}
@@ -49,9 +59,7 @@ function AgentBubble({ turn, speaking, onReplay, onStop }) {
   const restyled = agent.draft && agent.draft !== agent.text;
   return (
     <div className="row row--agent">
-      <div className="avatar" aria-hidden="true">
-        🤝
-      </div>
+      <Avatar />
       <div className="bubble bubble--agent" style={{ "--emo": `var(--e-${agent.emotion})` }}>
         <p>{agent.text}</p>
         <div className="meta">
@@ -96,9 +104,7 @@ function Pending({ pending }) {
         </div>
       )}
       <div className="row row--agent">
-        <div className="avatar" aria-hidden="true">
-          🤝
-        </div>
+        <Avatar />
         <div className="bubble bubble--agent bubble--typing" aria-label="The agent is replying">
           <span className="dots" aria-hidden="true">
             <i />

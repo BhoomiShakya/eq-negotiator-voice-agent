@@ -1,5 +1,6 @@
 import { memo, useState } from "react";
-import { TIMELINE_ORDER, meta } from "../lib/emotions.js";
+import { TIMELINE_ORDER, confidenceToShow, meta } from "../lib/emotions.js";
+import { EmotionDot } from "./EmotionBadge.jsx";
 
 // The paper's Figure 3, live: the client's emotion and the agent's emotion, turn by turn.
 // Rows run positive -> neutral -> negative. Two series: You (blue circles) and Agent (orange squares).
@@ -28,15 +29,17 @@ function Tip({ turn, index, n }) {
         <i className="key key--you" aria-hidden="true" />
         <span>You</span>
         <b>
-          {you.emoji} {you.label}
+          <EmotionDot emotion={turn.client.emotion} />
+          {you.label}
         </b>
-        {turn.client.source !== "manual" && <span>{Math.round(turn.client.confidence * 100)}%</span>}
+        {confidenceToShow(turn.client) != null && <span>{Math.round(turn.client.confidence * 100)}%</span>}
       </div>
       <div className="tl-tip__row">
         <i className="key key--agent" aria-hidden="true" />
         <span>Agent</span>
         <b>
-          {agent.emoji} {agent.label}
+          <EmotionDot emotion={turn.agent.emotion} />
+          {agent.label}
         </b>
         <span>{turn.policy.mode === "HMM" ? "tough mode" : "normal mode"}</span>
       </div>
@@ -81,7 +84,7 @@ function Timeline({ turns }) {
             <g key={emotion}>
               <line className="tl-grid" x1={LEFT - 4} x2={W - RIGHT + 8} y1={TOP + i * ROW} y2={TOP + i * ROW} />
               <text className="tl-label" x={LEFT - 10} y={yOf(emotion) + 4} textAnchor="end">
-                {meta(emotion).emoji} {meta(emotion).label}
+                {meta(emotion).label}
               </text>
             </g>
           ))}

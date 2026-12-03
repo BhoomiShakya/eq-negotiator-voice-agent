@@ -1,6 +1,7 @@
 """The paper's 7-emotion space and the bridge from emotion2vec+'s 9 labels."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Literal, Sequence
 
@@ -32,7 +33,8 @@ class EmotionResult:
     label: str
     confidence: float
     scores: dict[str, float] = field(default_factory=dict)
-    # "voice" (emotion2vec+) | "text" (text classifier) | "voice+text" (both, see fuse())
+    # "voice" (emotion2vec+) | "text" (local text classifier) | "llm" (Claude reading the text)
+    # | "voice+text" (voice blended with either text reading, see fuse())
     # | "manual" (caller supplied it, e.g. the scripted paper replay)
     source: str = "voice"
     parts: dict = field(default_factory=dict)  # for "voice+text": {"voice": {...}, "text": {...}}, what each one said
@@ -120,10 +122,31 @@ def fuse(voice: EmotionResult, text: EmotionResult) -> EmotionResult:
     blended = {e: v / total for e, v in blended.items()}
     top = max(EMOTIONS, key=lambda e: blended[e])
     parts = {
-        "voice": {"emotion": voice.label, "confidence": round(voice.confidence, 4)},
-        "text": {"emotion": text.label, "confidence": round(text.confidence, 4)},
+        "voice": {"emotion": voice.label, "confidence": round(voice.confidence, 4), "source": voice.source},
+        "text": {"emotion": text.label, "confidence": round(text.confidence, 4), "source": text.source},
     }
     return EmotionResult(top, blended[top], blended, source="voice+text", parts=parts)
+
+
+# An LLM names one emotion and gives no calibrated probability, so its reading is stored as a fixed,
+# peaked distribution. The number is nominal (it only has to be a valid input for fuse()); the UI does
+# not show it as a percentage.
+LLM_NOMINAL_CONFIDENCE = 0.8
+
+
+def from_llm_label(raw: str) -> EmotionResult:
+    """Turn the single word an LLM answered with into an EmotionResult.
+
+    Raises ValueError for anything that is not one of the seven emotions, so a rambling or off-script
+    answer falls back to the local model instead of reaching the policy.
+    """
+    tokens = [t for t in re.split(r"[^a-z]+", str(raw).strip().lower()) if t]
+    if not tokens or tokens[0] not in EMOTIONS:
+        raise ValueError(f"not one of the seven emotions: {str(raw)[:60]!r}")
+    label = tokens[0]
+    rest = (1.0 - LLM_NOMINAL_CONFIDENCE) / (len(EMOTIONS) - 1)
+    scores = {e: (LLM_NOMINAL_CONFIDENCE if e == label else rest) for e in EMOTIONS}
+    return EmotionResult(label, LLM_NOMINAL_CONFIDENCE, scores, source="llm")
 
 
 def from_manual(label: str) -> EmotionResult:

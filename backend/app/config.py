@@ -37,7 +37,13 @@ class Settings:
     # --- text emotion : reads the client's emotion from typed text (paper Step 1 - a RoBERTa classifier) ---
     # Its 7 labels are exactly the paper's: anger, disgust, fear, joy, neutral, sadness, surprise.
     text_emotion_model: str = _env("TEXT_EMOTION_MODEL", "j-hartmann/emotion-english-distilroberta-base")
-    # Spoken turns: combine how the client sounded (emotion2vec+) with what they said (the model above).
+    # Who reads the emotion in text: "llm" = Claude (far better on conversational messages: about 95% vs
+    # 78% on my 40-message test, see backend/eval), "local" = only the model above, "auto" = llm when replies use
+    # Claude, else local. If the LLM call fails, the local model is used for that message.
+    text_emotion_engine: str = _env("TEXT_EMOTION_ENGINE", "auto")
+    text_emotion_llm_model: str = _env("TEXT_EMOTION_LLM_MODEL", "claude-haiku-5-5")
+    text_emotion_llm_timeout_s: float = float(_env("TEXT_EMOTION_LLM_TIMEOUT_S", "15"))
+    # Spoken turns: combine how the client sounded (emotion2vec+) with what they said (the reading above).
     # Off = voice only, as before. See emotions.fuse().
     emotion_fusion: bool = _flag("EMOTION_FUSION", True)
 
@@ -55,7 +61,7 @@ class Settings:
     # "edge" = Microsoft's neural voices through edge-tts (the reply text leaves your machine);
     # "browser" = the backend declines and the browser speaks with its own built-in voices (fully local).
     tts_engine: str = _env("TTS_ENGINE", "edge")
-    tts_voice: str = _env("TTS_VOICE", "en-US-AriaNeural")
+    tts_voice: str = _env("TTS_VOICE", "en-IN-NeerjaNeural")
 
     # --- misc ---
     cors_origins: tuple[str, ...] = tuple(

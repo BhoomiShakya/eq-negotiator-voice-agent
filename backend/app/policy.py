@@ -135,10 +135,18 @@ class EQPolicy:
     def payoff_choice(self, client_emotion: str) -> str:
         """f_Payoff(c) = argmax_e  pi(c, e)_2   (the agent's own payoff).
 
-        ASSUMPTION (2): ties are broken by the paper's column order (joy, sadness, anger, ...).
-        That is plain `argmax` behaviour and it reproduces every WSLS turn in Figure 3.
+        ASSUMPTION (2): ties are broken by the paper's column order (joy, sadness, anger, ...), which
+        reproduces every WSLS turn in Figure 3, with one exception of mine: a *negative* client emotion
+        never gets joy out of a tie. The paper's table has a three-way tie for disgust (joy, disgust,
+        neutral all score 2), and plain column order sends a disgusted or angry customer a cheerful
+        reply. Dropping joy from the tie gives disgust instead, which is what Figure 3 itself shows
+        for a disgusted client (turn 6). No Figure 3 WSLS turn involves this tie.
         """
-        return max(EMOTIONS, key=lambda e: PAYOFF[client_emotion][e][1])
+        best = max(PAYOFF[client_emotion][e][1] for e in EMOTIONS)
+        tied = [e for e in EMOTIONS if PAYOFF[client_emotion][e][1] == best]
+        if client_emotion in NEGATIVE and len(tied) > 1:
+            tied = [e for e in tied if e != "joy"] or tied
+        return tied[0]
 
     # -- HMM -------------------------------------------------------------------------------
     def hmm_scores(self, client_emotion: str, agent_emotion: str) -> dict[str, float]:

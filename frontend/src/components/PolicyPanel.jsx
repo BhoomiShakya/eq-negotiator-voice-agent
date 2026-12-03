@@ -1,5 +1,7 @@
 import { memo } from "react";
 import { NEGATIVE, meta } from "../lib/emotions.js";
+import { EmotionDot } from "./EmotionBadge.jsx";
+import { Icon } from "./Icon.jsx";
 
 function HmmScores({ scores, chosen }) {
   const rows = Object.entries(scores).sort((a, b) => b[1] - a[1]);
@@ -12,7 +14,8 @@ function HmmScores({ scores, chosen }) {
       {rows.map(([emotion, value]) => (
         <div key={emotion} className={`score ${emotion === chosen ? "is-chosen" : ""}`}>
           <span className="score__name">
-            <span aria-hidden="true">{meta(emotion).emoji}</span> {meta(emotion).label}
+            <EmotionDot emotion={emotion} />
+            {meta(emotion).label}
           </span>
           <span className="score__bar" aria-hidden="true">
             <i style={{ width: `${(value / top) * 100}%` }} />
@@ -45,7 +48,7 @@ function PolicyPanel({ latest, hmmOn, onHmm }) {
 
       <div className={`mode ${tough ? "mode--tough" : ""}`}>
         <span className="mode__icon" aria-hidden="true">
-          {tough ? "🛡️" : "🤝"}
+          <Icon name={tough ? "shield" : "check"} size={18} />
         </span>
         <div>
           <strong>{p ? (tough ? "Tough mode" : "Normal mode") : "Waiting for the first turn"}</strong>
@@ -57,10 +60,11 @@ function PolicyPanel({ latest, hmmOn, onHmm }) {
         {slots.map((emotion, i) => (
           <span
             key={i}
-            className={`slot ${emotion ? (NEGATIVE.has(emotion) ? "slot--neg" : "") : "slot--empty"}`}
+            className={`slot ${emotion ? (NEGATIVE.has(emotion) ? "slot--filled slot--neg" : "slot--filled") : "slot--empty"}`}
+            style={emotion ? { "--emo": `var(--e-${emotion})` } : undefined}
             title={emotion ? meta(emotion).label : "no turn yet"}
           >
-            {emotion ? meta(emotion).emoji : ""}
+            {emotion ? meta(emotion).abbr : ""}
           </span>
         ))}
       </div>

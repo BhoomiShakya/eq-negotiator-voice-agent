@@ -44,7 +44,7 @@ export default function Header({ health, theme, onTheme, onDemo, demoRunning, on
     <header className="top">
       <div className="brand">
         <div className="brand__mark" aria-hidden="true">
-          🎙️
+          <Icon name="mic" size={20} />
         </div>
         <div>
           <h1>EQ-Negotiator</h1>
