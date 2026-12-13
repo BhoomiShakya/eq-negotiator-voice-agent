@@ -12,7 +12,7 @@ and speaks it with matching prosody. Every step is visible on screen.
 ```
  mic ──► 16 kHz WAV ──► faster-whisper ──► transcript ─────────────────────────┐
               │                                                                 │
-              └────────► emotion2vec+ ──► client emotion (7 classes) ──┐        │
+              └────────► voice model  ──► client emotion (7 classes) ──┐        │
                                                                         ▼        ▼
    last 5 client emotions ──► policy: WSLS table  or  HMM "tough mode" ──► agent emotion
                                                                         │
@@ -24,7 +24,7 @@ and speaks it with matching prosody. Every step is visible on screen.
 
 | Paper | In this app | File |
 |---|---|---|
-| Step 1: emotion recognition (fine-tuned RoBERTa on **text**) | **Typed text:** Claude Haiku reads the emotion (a deliberate change: the paper's own RoBERTa is not published, and the off-the-shelf DistilRoBERTa I tried first was wrong too often), with that local DistilRoBERTa as the fallback. **Voice:** emotion2vec+ on your voice, blended with a reading of the words, plus Whisper for the transcript | `backend/app/agent.py`, `backend/app/recognition.py`, `backend/app/emotions.py` |
+| Step 1: emotion recognition (fine-tuned RoBERTa on **text**) | **Typed text:** Claude Haiku reads the emotion (a deliberate change: the paper's own RoBERTa is not published, and the off-the-shelf DistilRoBERTa I tried first was wrong too often), with that local DistilRoBERTa as the fallback. **Voice:** a voice emotion model on your voice (emotion2vec+ base unless you pick another), blended with a reading of the words, plus Whisper for the transcript | `backend/app/agent.py`, `backend/app/recognition.py`, `backend/app/emotions.py`, `backend/app/voice_models.py` |
 | Step 2a: Win-Stay, Lose-Shift payoff table (Table 1) | `PAYOFF`, `EQPolicy.payoff_choice` | `backend/app/policy.py` |
 | Step 2b: HMM, switched on when ≥ 4 of the last 5 client emotions are negative (Tables 2-3) | `EQPolicy.hmm_scores`, `EQPolicy.decide` | `backend/app/policy.py` |
 | Step 3: GPT-4o rewrites the reply in the chosen emotion | Claude drafts, then restyles ("See the original" on every reply) | `backend/app/agent.py` |
@@ -81,6 +81,12 @@ Without a key or login the app still runs end to end using a small built-in repl
   slower). A local model loads the first time you pick it (RoBERTa-large is a 1.4 GB download). Each
   message then says which model read it and how long it took, and the panel shows every emotion's score
   for the latest message. The list lives in `backend/app/text_models.py`.
+- **Voice emotion model** dropdown (below it): picks who listens to *how* you sound on spoken turns.
+  emotion2vec+ base (the default, loaded at start-up), emotion2vec+ large, **SenseVoice-Small** or
+  WavLM-large (trained on MSP-Podcast). Each loads the first time you pick it (0.9 to 2.4 GB download).
+  The panel shows every emotion's score the voice heard on the last spoken turn, and the final emotion
+  after blending with the words. SenseVoice is always asked to name an emotion (its own "unknown" is left
+  out), the setting that held up best on phone audio. The list lives in `backend/app/voice_models.py`.
 - **Tough mode** switch: turns the HMM policy off so you can compare against WSLS alone.
 - **Right-hand side:** which policy decided this turn, the client's last five emotions, the HMM's
   score for every option, and the client-vs-agent emotion timeline (hover it, or open *Table view*).
@@ -175,6 +181,11 @@ These are the places a reader of the paper would otherwise assume something. Eac
   text model alone, because that clip has no vocal emotion to add. The weights are my judgement, not
   tuned on real emotional speech. The UI shows both readings ("voice sounded neutral · words read as
   anger") and the log records them. Turn it off with `EMOTION_FUSION=0`.
+- **Phone audio is harder for the voice models.** On 600 acted clips (CREMA-D) played through a simulated
+  US phone line (8 kHz, 300-3400 Hz, G.711), emotion2vec+ base fell from 88% to 39% (it mostly answers
+  neutral, so the words decide), while SenseVoice-Small held up best (55% to 52%, and caught 86% of the
+  negative clips) but hears fear and disgust as sadness. Most of the loss comes from the drop to 8 kHz.
+  These are acted clips, not real calls; see *Benchmarks on real calls* below.
 - **A quirk the paper has too.** In Figure 3's last tough-mode turn the client is surprised and
   hopeful ("you mean my credit can bounce back?") and the agent answers with disgust, because the
   HMM is still active. This app reproduces it faithfully. A real system would want a de-escalation rule.
@@ -189,7 +200,7 @@ These are the places a reader of the paper would otherwise assume something. Eac
   setup (about 80k tokens of plugins and connectors) on every call.
 - **Refusal fallback.** Claude calls opt into the server-side refusal fallback (beta). If the API
   rejects the parameter the app retries without it; set `ANTHROPIC_FALLBACKS=0` to disable it.
-- **Privacy.** Audio never leaves your machine (Whisper, emotion2vec+ and the text emotion model all run locally). The transcript goes
+- **Privacy.** Audio never leaves your machine (Whisper, the voice emotion models and the local text emotion models all run locally). The transcript goes
   to Anthropic if you set a key or use the CLI. The reply text goes to Microsoft for speech unless you set
   `TTS_ENGINE=browser`.
 - **Research demo only.** Debt-collection rules in most places restrict tone and conduct. Do not point this
@@ -212,7 +223,7 @@ Everything is optional; see `backend/.env.example`.
 | `EMOTION_FUSION` | `1` | spoken turns: blend the voice reading with the words' reading; `0` = voice only |
 | `ONNX_CACHE_DIR` | `~/.cache/eq-negotiator/onnx` | where the ONNX int8 text model is kept after its one-time conversion (about 360 MB) |
 | `ONNX_THREADS` | `1` | CPU threads per message for the ONNX int8 model (1 is closest to a busy server; 4 was ~9 ms on a laptop) |
-| `EMOTION2VEC_MODEL` | `emotion2vec/emotion2vec_plus_base` | `…_large` is the bigger, slower variant |
+| `EMOTION2VEC_MODEL` | `emotion2vec/emotion2vec_plus_base` | the voice model loaded at start-up and used when none is picked; `…_large` is the bigger, slower variant |
 | `WHISPER_MODEL` / `WHISPER_LANGUAGE` | `base.en` / `en` | multilingual model + empty language = auto-detect |
 | `TTS_ENGINE` / `TTS_VOICE` | `edge` / `en-IN-NeerjaNeural` | `browser` = fully local speech |
 
@@ -220,10 +231,11 @@ Everything is optional; see `backend/.env.example`.
 
 | | |
 |---|---|
-| `GET /api/health` | model, LLM and TTS status; `text_models` lists the pickable emotion readers and their status |
-| `POST /api/turn/audio` | multipart: `audio` (16-bit WAV), `session_id`, `hmm_enabled`, optional `text_model` → transcript, emotion, policy decision, reply |
+| `GET /api/health` | model, LLM and TTS status; `text_models` and `voice_models` list the pickable emotion readers and their status |
+| `POST /api/turn/audio` | multipart: `audio` (16-bit WAV), `session_id`, `hmm_enabled`, optional `text_model`, optional `voice_model` (a key from `voice_models`) → transcript, emotion, policy decision, reply |
 | `POST /api/turn/text` | JSON: `session_id`, `text`, `emotion`, `hmm_enabled`, optional `text_model` (a key from `text_models`) → same shape |
 | `POST /api/text-models/{key}/load` | start loading a text emotion model; returns its status |
+| `POST /api/voice-models/{key}/load` | start loading a voice emotion model; returns its status |
 | `POST /api/tts` | JSON: `text`, `emotion` → `audio/mpeg` |
 
 Errors are `{"detail": {"code", "message"}}`, e.g. `no_speech` (422), `models_loading` (503).
@@ -231,7 +243,7 @@ Errors are `{"detail": {"code", "message"}}`, e.g. `no_speech` (422), `models_lo
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python -m pytest      # 162 tests, ~1 s, no network or models needed
+cd backend && .venv/bin/python -m pytest      # 199 tests, ~2 s, no network or models needed
 cd backend && PYTHONPATH=. .venv/bin/python eval/text_emotion_eval.py   # emotion readers on 40 labelled messages (needs the models and Claude)
 ```
 
@@ -239,12 +251,26 @@ They pin the policy to the paper's Figure 3 trace, the table values and the trig
 contract; and run the Claude code paths against a fake client and a fake `claude` subprocess (draft →
 restyle, fallback retry, refusal, bad-key / not-logged-in / timeout degradation). The real models, edge-tts and the browser UI were exercised by hand.
 
+## Benchmarks on real calls
+
+- **Text models:** `angry_calls_emotion_test.xlsx`. 309 real caller lines from US debt-collection calls
+  (names masked), one tab per emotion, labelled by reading each line; the 4 local text models and Claude
+  Haiku side by side, with accuracy, tough-mode catch rate and time per line.
+- **Voice models:** `backend/eval/voice_call_bench/` cuts the same 309 lines out of the call recordings
+  and runs every voice model on them, alone and blended with the words, on a VM inside the US production
+  environment (the recordings stay there). The result will be `voice_call_emotion_test.xlsx`, laid out like
+  the text one. It has not been run yet: it is waiting on SSH access to the VM. Steps are in that folder's
+  README. Note the labels come from the words, so it measures how often the voice agrees with them.
+- Neither workbook, nor `backend/eval/voice_call_bench/data/`, should be committed: they hold real caller text.
+
 ## Layout
 
 ```
-backend/app/   config · emotions (7-class space, emotion2vec+ mapping) · policy (the paper)
-               recognition (Whisper + emotion2vec+) · agent (Claude API / claude CLI / offline) · tts · session · main (FastAPI)
-backend/tests/ policy, API, agent
-frontend/src/  App · components/ (Conversation, Composer, PolicyPanel, Timeline, …) · hooks/useRecorder
+backend/app/   config · emotions (7-class space, voice model mappings) · policy (the paper)
+               recognition (Whisper + voice and text emotion readers) · text_models / voice_models (the UI's pickers)
+               agent (Claude API / claude CLI / offline) · tts · session · main (FastAPI)
+backend/eval/  text_emotion_eval (40 messages) · voice_call_bench (real-call voice benchmark, VM scripts)
+backend/tests/ policy, API, agent, text and voice model pickers
+frontend/src/  App · components/ (Conversation, Composer, TextModelPanel, VoiceModelPanel, PolicyPanel, Timeline, …) · hooks/useRecorder
                lib/ (api, wav 16 kHz encoder, speech, demo script)
 ```
