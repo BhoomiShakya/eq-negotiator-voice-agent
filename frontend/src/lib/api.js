@@ -33,22 +33,41 @@ export async function getHealth() {
   return (await ok(await fetch("/api/health"))).json();
 }
 
-export async function sendText({ sessionId, text, emotion, hmmEnabled }) {
+export async function sendText({ sessionId, text, emotion, hmmEnabled, textModel }) {
   const res = await fetch("/api/turn/text", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    // `emotion` is optional: leave it out and the backend detects it from the text.
-    body: JSON.stringify({ session_id: sessionId, text, ...(emotion ? { emotion } : {}), hmm_enabled: hmmEnabled }),
+    // `emotion` is optional: leave it out and the backend detects it from the text, with `textModel`
+    // (a key from /api/health text_models) or, if that is left out too, the backend's default reader.
+    body: JSON.stringify({
+      session_id: sessionId,
+      text,
+      ...(emotion ? { emotion } : {}),
+      ...(textModel ? { text_model: textModel } : {}),
+      hmm_enabled: hmmEnabled,
+    }),
   });
   return (await ok(res)).json();
 }
 
-export async function sendAudio({ sessionId, wav, hmmEnabled }) {
+export async function sendAudio({ sessionId, wav, hmmEnabled, textModel, voiceModel }) {
   const form = new FormData();
   form.append("audio", wav, "speech.wav");
   form.append("session_id", sessionId);
   form.append("hmm_enabled", String(hmmEnabled));
+  if (textModel) form.append("text_model", textModel);
+  if (voiceModel) form.append("voice_model", voiceModel);
   return (await ok(await fetch("/api/turn/audio", { method: "POST", body: form }))).json();
+}
+
+// Start loading a text emotion model in the backend; returns its status straight away.
+export async function loadTextModel(key) {
+  return (await ok(await fetch(`/api/text-models/${encodeURIComponent(key)}/load`, { method: "POST" }))).json();
+}
+
+// Same for a voice emotion model (a key of /api/health voice_models).
+export async function loadVoiceModel(key) {
+  return (await ok(await fetch(`/api/voice-models/${encodeURIComponent(key)}/load`, { method: "POST" }))).json();
 }
 
 export async function fetchSpeech({ text, emotion }) {

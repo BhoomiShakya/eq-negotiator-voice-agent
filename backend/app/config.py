@@ -46,6 +46,10 @@ class Settings:
     # Spoken turns: combine how the client sounded (emotion2vec+) with what they said (the reading above).
     # Off = voice only, as before. See emotions.fuse().
     emotion_fusion: bool = _flag("EMOTION_FUSION", True)
+    # The ONNX int8 text model (picked in the UI): where its one-time conversion is kept, and how many CPU
+    # threads it may use per message (1 = closest to a busy server; ~14 ms for RoBERTa-large on a laptop).
+    onnx_cache_dir: str = str(Path(_env("ONNX_CACHE_DIR", "~/.cache/eq-negotiator/onnx")).expanduser())
+    onnx_threads: int = int(_env("ONNX_THREADS", "1"))
 
     # --- LLM : writes the reply, then restyles it into the chosen emotion (paper Step 3) ---
     llm_provider: str = _env("LLM_PROVIDER", "auto")  # auto | anthropic | cli | template

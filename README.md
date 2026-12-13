@@ -73,6 +73,14 @@ Without a key or login the app still runs end to end using a small built-in repl
 - **Paper example:** replays the 8 client turns of the paper's Figure 3. The agent should answer
   *sadness, neutral, surprise, surprise, anger, disgust, disgust, joy*, which is what the paper shows
   and what `tests/test_policy.py` asserts.
+- **Emotion model** dropdown (top right): picks who reads the emotion in your words, so you can compare
+  them on your own messages. Claude Haiku, DistilRoBERTa-base (the original local model), RoBERTa-large
+  (same author, 92% vs 78% on `backend/eval`'s 40 messages), **RoBERTa-large ONNX int8** (the same model
+  converted to ONNX with 8-bit weights: same 92%, about 14 ms instead of 36 ms; converted once on first
+  pick and kept in `ONNX_CACHE_DIR`, no retraining involved) or DeBERTa-v3 zero-shot (90%, MIT licence,
+  slower). A local model loads the first time you pick it (RoBERTa-large is a 1.4 GB download). Each
+  message then says which model read it and how long it took, and the panel shows every emotion's score
+  for the latest message. The list lives in `backend/app/text_models.py`.
 - **Tough mode** switch: turns the HMM policy off so you can compare against WSLS alone.
 - **Right-hand side:** which policy decided this turn, the client's last five emotions, the HMM's
   score for every option, and the client-vs-agent emotion timeline (hover it, or open *Table view*).
@@ -202,6 +210,8 @@ Everything is optional; see `backend/.env.example`.
 | `TEXT_EMOTION_LLM_MODEL` / `TEXT_EMOTION_LLM_TIMEOUT_S` | `claude-haiku-5-5` / `15` | the Claude model for that, and how long to wait before using the local model for that message |
 | `TEXT_EMOTION_MODEL` | `j-hartmann/emotion-english-distilroberta-base` | the local fallback reader; any HuggingFace text classifier that outputs the 7 labels (anger, disgust, fear, joy, neutral, sadness, surprise) works |
 | `EMOTION_FUSION` | `1` | spoken turns: blend the voice reading with the words' reading; `0` = voice only |
+| `ONNX_CACHE_DIR` | `~/.cache/eq-negotiator/onnx` | where the ONNX int8 text model is kept after its one-time conversion (about 360 MB) |
+| `ONNX_THREADS` | `1` | CPU threads per message for the ONNX int8 model (1 is closest to a busy server; 4 was ~9 ms on a laptop) |
 | `EMOTION2VEC_MODEL` | `emotion2vec/emotion2vec_plus_base` | `…_large` is the bigger, slower variant |
 | `WHISPER_MODEL` / `WHISPER_LANGUAGE` | `base.en` / `en` | multilingual model + empty language = auto-detect |
 | `TTS_ENGINE` / `TTS_VOICE` | `edge` / `en-IN-NeerjaNeural` | `browser` = fully local speech |
@@ -210,9 +220,10 @@ Everything is optional; see `backend/.env.example`.
 
 | | |
 |---|---|
-| `GET /api/health` | model, LLM and TTS status |
-| `POST /api/turn/audio` | multipart: `audio` (16-bit WAV), `session_id`, `hmm_enabled` → transcript, emotion, policy decision, reply |
-| `POST /api/turn/text` | JSON: `session_id`, `text`, `emotion`, `hmm_enabled` → same shape |
+| `GET /api/health` | model, LLM and TTS status; `text_models` lists the pickable emotion readers and their status |
+| `POST /api/turn/audio` | multipart: `audio` (16-bit WAV), `session_id`, `hmm_enabled`, optional `text_model` → transcript, emotion, policy decision, reply |
+| `POST /api/turn/text` | JSON: `session_id`, `text`, `emotion`, `hmm_enabled`, optional `text_model` (a key from `text_models`) → same shape |
+| `POST /api/text-models/{key}/load` | start loading a text emotion model; returns its status |
 | `POST /api/tts` | JSON: `text`, `emotion` → `audio/mpeg` |
 
 Errors are `{"detail": {"code", "message"}}`, e.g. `no_speech` (422), `models_loading` (503).

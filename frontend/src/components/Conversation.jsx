@@ -31,14 +31,19 @@ const SOURCE_NOTE = {
 };
 
 // For a spoken turn the badge is a blend of two readings; show both so a wrong call can be traced.
-function sourceNote(client) {
+// `reader` names the text model picked in the side panel, so readings from different models can be compared.
+function sourceNote(client, ms) {
   if (client.source === "voice+text" && client.parts) {
-    return `voice sounded ${client.parts.voice.emotion} · words read as ${client.parts.text.emotion}`;
+    const by = client.parts.text.reader ? ` by ${client.parts.text.reader}` : "";
+    return `voice sounded ${client.parts.voice.emotion} · words read as ${client.parts.text.emotion}${by}`;
+  }
+  if ((client.source === "text" || client.source === "llm") && client.reader) {
+    return `read by ${client.reader}${ms != null ? ` · ${ms} ms` : ""}`;
   }
   return SOURCE_NOTE[client.source] ?? "";
 }
 
-function ClientBubble({ client }) {
+function ClientBubble({ client, ms }) {
   return (
     <div className="row row--client">
       <div className="bubble bubble--client">
@@ -46,7 +51,7 @@ function ClientBubble({ client }) {
         {client.emotion && (
           <div className="meta">
             <EmotionBadge emotion={client.emotion} confidence={confidenceToShow(client)} />
-            <span className="meta__note">{sourceNote(client)}</span>
+            <span className="meta__note">{sourceNote(client, ms)}</span>
           </div>
         )}
       </div>
@@ -154,7 +159,7 @@ function Conversation({ turns, pending, speakingTurn, onReplay, onStop, onDemo, 
         <>
           {turns.map((turn) => (
             <div className="exchange" key={turn.turn}>
-              <ClientBubble client={turn.client} />
+              <ClientBubble client={turn.client} ms={turn.meta?.timings_ms?.emotion} />
               <AgentBubble turn={turn} speaking={speakingTurn === turn.turn} onReplay={onReplay} onStop={onStop} />
             </div>
           ))}

@@ -4,9 +4,11 @@ import Conversation from "./components/Conversation.jsx";
 import Header from "./components/Header.jsx";
 import { Icon } from "./components/Icon.jsx";
 import PolicyPanel from "./components/PolicyPanel.jsx";
+import TextModelPanel from "./components/TextModelPanel.jsx";
 import Timeline from "./components/Timeline.jsx";
+import VoiceModelPanel from "./components/VoiceModelPanel.jsx";
 import { useRecorder } from "./hooks/useRecorder.js";
-import { describeError, getHealth, sendAudio, sendText } from "./lib/api.js";
+import { describeError, getHealth, loadTextModel, loadVoiceModel, sendAudio, sendText } from "./lib/api.js";
 import { DEMO_STEPS } from "./lib/demo.js";
 import { loadPref, savePref } from "./lib/prefs.js";
 import { speak, stopSpeaking } from "./lib/speech.js";
@@ -37,35 +39,121 @@ export default function App() {
   const [hmmOn, setHmmOn] = useState(() => loadPref("hmm", true));
   const [autoStop, setAutoStop] = useState(() => loadPref("autoStop", true));
   const [theme, setTheme] = useState(() => QUERY_THEME ?? loadPref("theme", "auto"));
+  // Which model reads the emotion in the text (a key of /api/health text_models). null until the backend
+  // has told us the choices; then the saved pick, or the backend's default.
+  const [textModel, setTextModel] = useState(() => loadPref("textModel", null));
+  // Same for the voice emotion model (a key of /api/health voice_models).
+  const [voiceModel, setVoiceModel] = useState(() => loadPref("voiceModel", null));
 
   // Latest values for callbacks that must not be re-created on every render.
   const live = useRef({});
-  live.current = { sessionId, hmmOn, speakOn, inputMode };
+  live.current = { sessionId, hmmOn, speakOn, inputMode, textModel, voiceModel };
   const demoCancel = useRef(false);
   const demoActive = useRef(false);
   const generation = useRef(0); // bumped whenever the conversation is reset, so late replies are dropped
+  const checkHealthNow = useRef(() => {});
+  const loadRequested = useRef(new Set());
 
   // ---- backend health: poll quickly while models load, slowly afterwards ----
   useEffect(() => {
     let alive = true;
     let timer;
+    let inFlight = false;
+    let again = false;
     const tick = async () => {
+      if (inFlight) {
+        again = true; // asked for a fresh look while one is under way: run once more when it lands
+        return;
+      }
+      inFlight = true;
+      clearTimeout(timer);
       let next;
       try {
         next = await getHealth();
       } catch {
         next = { offline: true };
       }
+      inFlight = false;
       if (!alive) return;
       setHealth(next);
+      if (again) {
+        again = false;
+        tick();
+        return;
+      }
       timer = setTimeout(tick, !next.offline && !next.warming ? 15000 : 2000);
     };
+    checkHealthNow.current = tick;
     tick();
     return () => {
       alive = false;
       clearTimeout(timer);
     };
   }, []);
+
+  // ---- the text emotion model ----
+  const ensureLoaded = useCallback(async (key) => {
+    loadRequested.current.add(key);
+    try {
+      const status = await loadTextModel(key);
+      setHealth((h) => (h?.text_models ? { ...h, text_models: h.text_models.map((m) => (m.key === key ? status : m)) } : h));
+    } catch (err) {
+      setError(describeError(err));
+    }
+    checkHealthNow.current();
+  }, []);
+
+  const pickTextModel = useCallback(
+    (key) => {
+      setTextModel(key);
+      ensureLoaded(key);
+    },
+    [ensureLoaded]
+  );
+
+  // Once the choices are known: fall back to the default if the saved pick no longer exists, and load
+  // the picked model if the backend has not (e.g. after a backend restart).
+  useEffect(() => {
+    const models = health?.text_models;
+    if (!models) return;
+    const picked = models.find((m) => m.key === textModel);
+    if (!picked || picked.status === "unavailable") {
+      setTextModel(health.text_model_default);
+    } else if (picked.status === "not_loaded" && !loadRequested.current.has(picked.key)) {
+      ensureLoaded(picked.key);
+    }
+  }, [health, textModel, ensureLoaded]);
+
+  // ---- the voice emotion model (same pattern) ----
+  const ensureVoiceLoaded = useCallback(async (key) => {
+    loadRequested.current.add(`voice:${key}`);
+    try {
+      const status = await loadVoiceModel(key);
+      setHealth((h) => (h?.voice_models ? { ...h, voice_models: h.voice_models.map((m) => (m.key === key ? status : m)) } : h));
+    } catch (err) {
+      setError(describeError(err));
+    }
+    checkHealthNow.current();
+  }, []);
+
+  const pickVoiceModel = useCallback(
+    (key) => {
+      setVoiceModel(key);
+      ensureVoiceLoaded(key);
+    },
+    [ensureVoiceLoaded]
+  );
+
+  useEffect(() => {
+    const models = health?.voice_models;
+    if (!models) return;
+    const picked = models.find((m) => m.key === voiceModel);
+    if (!picked) {
+      if (health.voice_model_default) setVoiceModel(health.voice_model_default);
+    } else if (picked.status === "not_loaded" && !loadRequested.current.has(`voice:${picked.key}`)) {
+      ensureVoiceLoaded(picked.key);
+    }
+  }, [health, voiceModel, ensureVoiceLoaded]);
 
   // ---- preferences ----
   useEffect(() => savePref("mode", inputMode), [inputMode]);
@@ -74,6 +162,12 @@ export default function App() {
   }, [speakOn]);
   useEffect(() => savePref("hmm", hmmOn), [hmmOn]);
   useEffect(() => savePref("autoStop", autoStop), [autoStop]);
+  useEffect(() => {
+    if (textModel) savePref("textModel", textModel);
+  }, [textModel]);
+  useEffect(() => {
+    if (voiceModel) savePref("voiceModel", voiceModel);
+  }, [voiceModel]);
   useEffect(() => {
     if (!QUERY_THEME) savePref("theme", theme);
     if (theme === "auto") delete document.documentElement.dataset.theme;
@@ -113,21 +207,21 @@ export default function App() {
     (text) => {
       const clean = text.trim();
       if (!clean) return null;
-      const { sessionId: id, hmmOn: hmm } = live.current;
-      // No emotion is sent: the backend reads it from the text.
-      return runTurn(() => sendText({ sessionId: id, text: clean, hmmEnabled: hmm }), { kind: "text", text: clean });
+      const { sessionId: id, hmmOn: hmm, textModel: model } = live.current;
+      // No emotion is sent: the backend reads it from the text, with the model picked in the side panel.
+      return runTurn(() => sendText({ sessionId: id, text: clean, hmmEnabled: hmm, textModel: model }), { kind: "text", text: clean });
     },
     [runTurn]
   );
 
   const onRecorded = useCallback(
     (blob) => {
-      const { sessionId: id, hmmOn: hmm } = live.current;
+      const { sessionId: id, hmmOn: hmm, textModel: model, voiceModel: vModel } = live.current;
       runTurn(
         async () => {
           const { wav, duration } = await blobToWav16k(blob);
           if (duration < 0.4) throw Object.assign(new Error("too short"), { code: "too_short" });
-          return sendAudio({ sessionId: id, wav, hmmEnabled: hmm });
+          return sendAudio({ sessionId: id, wav, hmmEnabled: hmm, textModel: model, voiceModel: vModel });
         },
         { kind: "voice" }
       );
@@ -272,14 +366,16 @@ export default function App() {
         </section>
 
         <aside className="side">
+          <TextModelPanel models={health?.text_models ?? []} value={textModel} onPick={pickTextModel} latest={turns[turns.length - 1]} />
+          <VoiceModelPanel models={health?.voice_models ?? []} value={voiceModel} onPick={pickVoiceModel} latest={turns[turns.length - 1]} />
           <PolicyPanel latest={turns[turns.length - 1]} hmmOn={hmmOn} onHmm={setHmmOn} />
           <Timeline turns={turns} />
         </aside>
       </main>
 
       <footer className="foot">
-        Research demo of <em>EQ-Negotiator: An Emotion-Reasoning LLM Agent in Credit Dialogues</em> (Liu, Long &amp; Brintrup, 2025). Voice emotion by
-        emotion2vec+, text emotion read by Claude. Not for use on real debtors.
+        Research demo of <em>EQ-Negotiator: An Emotion-Reasoning LLM Agent in Credit Dialogues</em> (Liu, Long &amp; Brintrup, 2025). Voice and text
+        emotion by the models picked in the side panel. Not for use on real debtors.
       </footer>
     </div>
   );

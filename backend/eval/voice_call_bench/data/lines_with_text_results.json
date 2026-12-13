@@ -1,0 +1,4019 @@
+[
+ {
+  "id": 0,
+  "emotion": "sadness",
+  "text": "Well, I've been unemployed. I actually been in the state situation for over 3 months now. So I'm just barely getting through.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 1,
+  "emotion": "sadness",
+  "text": "Because I\u2014 I can't even take care of myself at this moment. I'm pretty much homeless, you understand? So I'm trying to get myself back on track. I can't help nobody if I can't help myself right now.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 2,
+  "emotion": "sadness",
+  "text": "Ma'am, I just lost my daughter a week ago.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 3,
+  "emotion": "sadness",
+  "text": "I am a widow. I live off Social Security. I'm going through cancer. I've been through radiation. I don't have this kind of funds.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 4,
+  "emotion": "sadness",
+  "text": "Lisinopril. I lost my mom recently.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 5,
+  "emotion": "sadness",
+  "text": "I don't know what to do.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 6,
+  "emotion": "sadness",
+  "text": "No, my love, because he passed away. My husband passed away, my love.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 7,
+  "emotion": "sadness",
+  "text": "But she\u2014 she's going blind and she can't read anything, and she's been in the hospital for almost 4 weeks.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 8,
+  "emotion": "sadness",
+  "text": "No. I don't have that kind of money. I barely have enough money to have the light turned on. And without power for over 3 weeks now.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 9,
+  "emotion": "sadness",
+  "text": "He's my\u2014 he was my husband. I'm a widow now. He passed away.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 10,
+  "emotion": "sadness",
+  "text": "I\u2014 I lost my job.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 11,
+  "emotion": "sadness",
+  "text": "But I just thought, because he knew I was having such a hard time with it, I just thought he would have just reached out, just to try.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 12,
+  "emotion": "sadness",
+  "text": "I'm in debt up to my neck. I cannot afford those high payments. If it has to be very low payments, for me to accept a plan. Otherwise, I just cannot pay the amount.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 13,
+  "emotion": "sadness",
+  "text": "I did, until he died.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 14,
+  "emotion": "sadness",
+  "text": "Right? At this present time, I'm not in no situation to help nobody. Like I said once again, I can barely help myself right now.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 15,
+  "emotion": "sadness",
+  "text": "I'm homeless right now.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 16,
+  "emotion": "sadness",
+  "text": "No. I have no budget. I'm homeless.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 17,
+  "emotion": "sadness",
+  "text": "oh my god listen i know this is something that i need to take care of but i just recently went through a divorce and",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 18,
+  "emotion": "sadness",
+  "text": "I'm I'm I'm, uh, right now I am living in a, uh, assisted living facility. Me and my wife. I'm full of cancer. She's full of cancer. She's 83. I'm 89.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 19,
+  "emotion": "sadness",
+  "text": "I lost my job and my apartment, so there's nothing to set up.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 20,
+  "emotion": "sadness",
+  "text": "So I have written them a letter, I told them that I called the insurance, they said I didn't know it, so I don't know what else to do about it.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": null
+  }
+ },
+ {
+  "id": 21,
+  "emotion": "sadness",
+  "text": "I can't pay it in full today, ma'am. I'm on disability and I just barely have enough money to live.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 22,
+  "emotion": "sadness",
+  "text": "I'm so sorry. Oh my God.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 23,
+  "emotion": "sadness",
+  "text": "I got laid off from my job.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 24,
+  "emotion": "sadness",
+  "text": "Shit, man. The job market on the whole have been barely making do with the job I have, and I'm hoping I can get a better",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 25,
+  "emotion": "sadness",
+  "text": "Wait. Hold on. Listen. I just lost my job.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 26,
+  "emotion": "sadness",
+  "text": "Um, I need the numbers to be right. I know the city ain't shipping, but numbers don't be right in the city, right? I'm barely eating, bro.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 27,
+  "emotion": "sadness",
+  "text": "I'm in the hospital now. I can't take care of nothing.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 28,
+  "emotion": "sadness",
+  "text": "I can't pay today. I just lost my job.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 29,
+  "emotion": "sadness",
+  "text": "That's not possible. I lost my job 3 months ago, and I'm living off my savings.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 30,
+  "emotion": "sadness",
+  "text": "I have a hard time today.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 31,
+  "emotion": "sadness",
+  "text": "I that's my mortgage payment. Right now everybody is str in the world is struggling. I don't have that kind of money right now.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 32,
+  "emotion": "anger",
+  "text": "Look, I ain't got no fucking money for y'all.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 33,
+  "emotion": "anger",
+  "text": "Stop calling my phone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 34,
+  "emotion": "anger",
+  "text": "No, except you can go fuck yourself.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "disgust",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 35,
+  "emotion": "anger",
+  "text": "Um, I paid the top\u2014 I\u2014 listen, I paid the toll for driving on the road, it was $8 and something. I'm not paying a late fee. I paid the toll. I'm not going to pay a late charge for driving on the street. I'm not.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 36,
+  "emotion": "anger",
+  "text": "What bill are you talking about? I don't have an account number, and don't call to hear anymore.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 37,
+  "emotion": "anger",
+  "text": "I do, but I'm not going to pay you. I want a bill before I pay. Do you understand?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 38,
+  "emotion": "anger",
+  "text": "If you don't want to listen\u2014 well, it upsets me very much.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 39,
+  "emotion": "anger",
+  "text": "Uh, I would not like to take care of it today. I'm broke as a fucking joke.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "sadness",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 40,
+  "emotion": "anger",
+  "text": "Tell Colony Bank I said, \"Fuck off,\" or either give me my $2,000. That's right.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 41,
+  "emotion": "anger",
+  "text": "[name], I don't give a fuck who you are. Stop calling this damn phone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 42,
+  "emotion": "anger",
+  "text": "Quit calling me. I'm done with it.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 43,
+  "emotion": "anger",
+  "text": "If I tell you what, if I owe 200 and some dollars, cancel my account. I don't even want the damn thing anymore. Goodbye.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 44,
+  "emotion": "anger",
+  "text": "Until you have a real person call me, stop calling this damn number. I don't talk to AI.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 45,
+  "emotion": "anger",
+  "text": "No, I will not. I will be disputing it. No. I'm not going to pay $91 for a $14 toll. Nobody has ever notarized me about a toll, and I'm not paying a $91 toll when I know that it's $14.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 46,
+  "emotion": "anger",
+  "text": "No, I have called y'all, stop calling me and texting me. I do not know [name], I am not her. Take me off the list.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 47,
+  "emotion": "anger",
+  "text": "Really going to pay it because I never was notified for it until you guys were bullying me up that I owe $30 when I never even got notified of a citation. So\u2014 and every citation that I've gotten, I've dealt with already. So I don't understand how this is happening.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 48,
+  "emotion": "anger",
+  "text": "I do not, and I keep getting this message over and over and over, and I'm not [name], and I don't owe anything.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 49,
+  "emotion": "anger",
+  "text": "No, she doesn't own this phone anymore, she hasn't owned this phone number for over 2 years, so you're calling somebody who doesn't care about what you want and I want you to take me off your list.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 50,
+  "emotion": "anger",
+  "text": "No, y'all keep calling my phone and I want it to stop. You got the wrong number, bro.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 51,
+  "emotion": "anger",
+  "text": "This isn't my car. It hasn't been my car for 5 years, and that's not even my name anymore. I have never gone by [name]. So you guys have everything wrong, you're going after the wrong person. I'm not going to pay a debt for a vehicle I sold 5 years ago.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 52,
+  "emotion": "anger",
+  "text": "Y'all have lost y'all damn mind.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 53,
+  "emotion": "anger",
+  "text": "Fuck no. Leave me alone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 54,
+  "emotion": "anger",
+  "text": "No, because stop freaking calling me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 55,
+  "emotion": "anger",
+  "text": "[name] does not have this phone anymore. Quit calling here.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 56,
+  "emotion": "anger",
+  "text": "Nope. Don't call my phone no more. This ain't [name].",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 57,
+  "emotion": "anger",
+  "text": "So how about you don't call me, and I won't call you fucking back. How's that? Artificially intelligent dumbass.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 58,
+  "emotion": "anger",
+  "text": "This is becoming harassment. This is like the fifth time you called me this week, and I already answered you yesterday.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 59,
+  "emotion": "anger",
+  "text": "No, I just want you to stop calling me about a bill I paid on the 9th.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 60,
+  "emotion": "anger",
+  "text": "The fuck? You not finna just be taking my damn money?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 61,
+  "emotion": "anger",
+  "text": "And I'm tired of you people's keep calling my number. I'm not that person.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 62,
+  "emotion": "anger",
+  "text": "You're stressing me to hell, and I would turn it in to the my legal agency and they would put a stop to this mess, my lawyer.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 63,
+  "emotion": "anger",
+  "text": "No, because I'm not paying anything that I don't know what it's for, and as far as I know, I'm 85 years old, I don't ha\u2014 I don't have anything out there that I should be owing $59 for.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 64,
+  "emotion": "anger",
+  "text": "Please stop\u2014please stop harassing me. Please stop harassing me for this woman's toll tags, because I\u2014it is not me, and it\u2014she's not a part of my family. I don't know who the hell she is.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 65,
+  "emotion": "anger",
+  "text": "Lose my fucking number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 66,
+  "emotion": "anger",
+  "text": "No. Take me off the list. Stop calling my damn phone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 67,
+  "emotion": "anger",
+  "text": "No, you're not. And do not call me anymore. You all called me several times. I'm a male, I'm not a female. If you keep on harassing me, I'm going to turn you over and you'll have something done. I'm tired of harassment. Don't call me anymore. That's not my name.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 68,
+  "emotion": "anger",
+  "text": "Don't care who you are, don't call my phone no more. I'm sick of your bastards.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "disgust",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 69,
+  "emotion": "anger",
+  "text": "No, [name] does not have his phone anymore. I done told y'all that 100 times, now stop calling my phone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 70,
+  "emotion": "anger",
+  "text": "We are not registered with us, so you need to stop calling this number. We don't know who you are, what you want, and never heard of that company. Remove this phone number. Understood?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 71,
+  "emotion": "anger",
+  "text": "Why don't you go to hell?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 72,
+  "emotion": "anger",
+  "text": "And if you call me again, you will be in touch with my lawyer. You fucking cut.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 73,
+  "emotion": "anger",
+  "text": "I'm not doing anything. That's your problem. You figure it out. You could go fuck yourself. I'm never going to pay this.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 74,
+  "emotion": "anger",
+  "text": "Then I don't\u2014 Then you don't need to tell me shit, because I don't owe you shit.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 75,
+  "emotion": "anger",
+  "text": "I'm not talking to a robot.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 76,
+  "emotion": "anger",
+  "text": "How many times do I have to tell you?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 77,
+  "emotion": "anger",
+  "text": "Thank you very damn much.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 78,
+  "emotion": "anger",
+  "text": "I, I don't, I don't give out that information over the damn phone. What part do you not understand?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 79,
+  "emotion": "anger",
+  "text": "Take this number off your list. I am tired of getting phone calls from [name].",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 80,
+  "emotion": "anger",
+  "text": "Robbery. Never got a fucking bill.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 81,
+  "emotion": "anger",
+  "text": "Do not call. Do not call. Do not call.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 82,
+  "emotion": "anger",
+  "text": "Susie, you can kiss my ass. I don't know who the fuck you are. You're AI. I don't want to talk to you. Do not call this number again. I can't even get the police involved because you're artificial. So please, for the love of all things holy, I don't care about what you're selling, what you're collecting, quit fucking calling me. You weird computer.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 83,
+  "emotion": "anger",
+  "text": "Fuck you, fuck you, fuck you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 84,
+  "emotion": "anger",
+  "text": "Asshole, I called and told you people last month that I wasn't going to take the insurance.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 85,
+  "emotion": "anger",
+  "text": "Look here. Stop calling my number. I told you I can't afford it.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 86,
+  "emotion": "anger",
+  "text": "No, I cannot bill collector. Get off my phone. And don't call me again.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 87,
+  "emotion": "anger",
+  "text": "Please stop calling and harassing me. I will report you to my authorities.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 88,
+  "emotion": "anger",
+  "text": "Yes, and you need to get my name out of your system. I just got off the phone with you. You don't have any accounts you're after in my name, so please get rid of it and stop calling me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 89,
+  "emotion": "anger",
+  "text": "No, you're not. You're speaking to [name]. His brother, and y'all need to quit harassing me. I'm getting tired of this crap.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 90,
+  "emotion": "anger",
+  "text": "I do not understand why you people keep calling me. I have no idea who you are, and I have no account with you. Please do not call this phone again.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 91,
+  "emotion": "anger",
+  "text": "No. Please quit texting me. Please quit calling me. This is your fifth time calling my phone asking about a [name]. I don't know who that person is. But that's not me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 92,
+  "emotion": "anger",
+  "text": "Stop. This is you guys keep calling me, man, and it's, it's taking me off the damn list. I'm not [name], you keep calling me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 93,
+  "emotion": "anger",
+  "text": "That's a damn lie.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 94,
+  "emotion": "anger",
+  "text": "No. You're done. I don't know what you guys are. It sounds like a scam to me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 95,
+  "emotion": "anger",
+  "text": "Well, I don't know. You're speaking too goddamn fast.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 96,
+  "emotion": "anger",
+  "text": "Absolutely not. I don't owe it, so don't ever bother me again.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 97,
+  "emotion": "anger",
+  "text": "I don't give that out to anybody. This must be a fraud call. Don't call me again.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 98,
+  "emotion": "anger",
+  "text": "This is harassment if you call me again. I will be pressing charges.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 99,
+  "emotion": "anger",
+  "text": "And you can't understand. Well, you can't understand what the fuck I'm saying.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 100,
+  "emotion": "anger",
+  "text": "Okay, well, I'm not fucking confirming who I am. I'm not confirming who I am until you tell me what the personal matter is. That's absolutely bullshit.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 101,
+  "emotion": "anger",
+  "text": "This is not no goddamn [name], I don't know who the fuck [name] is, so stop calling my motherfucking number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 102,
+  "emotion": "anger",
+  "text": "I already paid you. You need to stop calling me, or I'm going to file charges of harassment. Bye.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 103,
+  "emotion": "anger",
+  "text": "No, you're speaking to the person that you keep calling and bugging.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 104,
+  "emotion": "anger",
+  "text": "You need to quit calling me about that. I know what Paragon Group is, and I did not give anybody permission to turn that shit over.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 105,
+  "emotion": "anger",
+  "text": "Man, I\u2014 I'm a male, I'm not a female. And I don't know anything about child, I don't have anything with y'all, and I've asked you several times, don't call me!",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 106,
+  "emotion": "anger",
+  "text": "Stop calling me. Stop fucking calling me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 107,
+  "emotion": "anger",
+  "text": "I don't owe par\u2014 I don't owe paragon anything. I will reach out to the original people and do that, because I'm just coming off of cancer.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 108,
+  "emotion": "anger",
+  "text": "Do you understand that? I don't care if you A-I, A, you are a jackass to me. Don't you call my dog going house no more. I don't give a shit who you are.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 109,
+  "emotion": "anger",
+  "text": "No, you're a fucking pain in the ass, and you're a fucking scam.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 110,
+  "emotion": "anger",
+  "text": "I don't have an alternate phone number. Put a fucking person on the phone.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 111,
+  "emotion": "anger",
+  "text": "Of course, [name] You motherfuckers call all day, every day.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 112,
+  "emotion": "anger",
+  "text": "I told you he lives in a different state!",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 113,
+  "emotion": "anger",
+  "text": "You're freaking spam. Shut up. Yes, you have the wrong number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 114,
+  "emotion": "anger",
+  "text": "Go. Fuck yourself. I owe nothing. You got me. Go. Fuck yourself.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 115,
+  "emotion": "anger",
+  "text": "Okay, well, if you shut the hell up, I can tell you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 116,
+  "emotion": "anger",
+  "text": "You have to give me a second to fucking find it. Frustrating.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 117,
+  "emotion": "anger",
+  "text": "You're about to piss me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "disgust",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 118,
+  "emotion": "anger",
+  "text": "And I have better things to do than be on hold all damn day.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 119,
+  "emotion": "anger",
+  "text": "Well, I would like to pay it through the app, but your fucking app don't ever work.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 120,
+  "emotion": "anger",
+  "text": "How about you send me to an actual person? I don't want to talk to AI. Shut up. I don't want to talk to AI. Give me a real person.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 121,
+  "emotion": "anger",
+  "text": "Not today, but I can tomorrow, and I'm not paying the whole $81 until someone explains to me why I owe $43 when I paid everything up last month.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 122,
+  "emotion": "anger",
+  "text": "I already fucking told you to come pick up your fucking shit, y'all didn't fucking listen, so fuck you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 123,
+  "emotion": "anger",
+  "text": "I don't have it. This is ridiculous.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 124,
+  "emotion": "anger",
+  "text": "Stop calling my goddamn phone. Do you understand that?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 125,
+  "emotion": "anger",
+  "text": "No, I would not, because it's been canceled. I got a damn letter right here in my hand saying it was canceled 11th month. The 28th day. Now, you ain't going to get another fucking penny out of me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 126,
+  "emotion": "anger",
+  "text": "And I want to know if there's a live agent I can talk to at this time and night, because I just got a letter and I am really pissed off.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 127,
+  "emotion": "anger",
+  "text": "And I want to know what the hell is going on.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 128,
+  "emotion": "anger",
+  "text": "No, because I have no idea who you are, so I'm not going to give a stranger my date of birth. So what the fuck is this regarding?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 129,
+  "emotion": "anger",
+  "text": "No. No. I'm not doing this. What the fuck are you calling me for?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 130,
+  "emotion": "anger",
+  "text": "How about this? Just get a representative, you dumb fuck.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 131,
+  "emotion": "anger",
+  "text": "I know what you're talking about. And I tell you what right now: I don't owe this damn money.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 132,
+  "emotion": "fear",
+  "text": "No, because I don't know who you are, and I'm scared to speak to people.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 133,
+  "emotion": "fear",
+  "text": "Insurance. That makes sure that I'm up to date, but they haven't done it yet, so I'm worried about that. I don't want to have to pay any fines or fees.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 134,
+  "emotion": "fear",
+  "text": "But now you got me worried about that.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 135,
+  "emotion": "fear",
+  "text": "No, I'm a minor. I'm scared. I'm going to call my mom and I'm going to call the police.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 136,
+  "emotion": "fear",
+  "text": "And I'm worried about them, sorry.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 137,
+  "emotion": "fear",
+  "text": "No, I want four. I'm already scared anyway.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 138,
+  "emotion": "fear",
+  "text": "That's why I'm afraid.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 139,
+  "emotion": "fear",
+  "text": "I'm a little nervous and shit. What the fuck is happening?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 140,
+  "emotion": "fear",
+  "text": "I'm scared now, to be honest with you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 141,
+  "emotion": "fear",
+  "text": "No, you're not, and I've been trying to tell you this is the wrong number, and I'm worried that my identity has been stolen.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 142,
+  "emotion": "fear",
+  "text": "I'm worried about that.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 143,
+  "emotion": "fear",
+  "text": "And I'm scared about it. And you're like, \"Oh, don't worry about that.\"",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 144,
+  "emotion": "fear",
+  "text": "Wait, what do I do?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": null
+  }
+ },
+ {
+  "id": 145,
+  "emotion": "fear",
+  "text": "Oh my gosh. I made a mistake, so now how do I clear this?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 146,
+  "emotion": "fear",
+  "text": "Yes. Send someone who has the information, because I am very anxious to get this, uh, resolved and pay what I need to pay. I just want to confirm where these came from, and if they're not involved with that workmen's comp claim.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": null
+  }
+ },
+ {
+  "id": 147,
+  "emotion": "fear",
+  "text": "And I was more worried.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 148,
+  "emotion": "fear",
+  "text": "I'm afraid to do that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 149,
+  "emotion": "fear",
+  "text": "I was worried about.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 150,
+  "emotion": "fear",
+  "text": "Um, I'm afraid to.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 151,
+  "emotion": "fear",
+  "text": "That's what I was worried about.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 152,
+  "emotion": "fear",
+  "text": "I was nervous. Like I said before, this is the only supplier this morning.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "fear",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 153,
+  "emotion": "fear",
+  "text": "Are you going to come and arrest me?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 154,
+  "emotion": "fear",
+  "text": "Oh, right. Is there a chance of repossession?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 155,
+  "emotion": "fear",
+  "text": "um, well, again, and is this going to hurt my credit report? Just in general?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 156,
+  "emotion": "disgust",
+  "text": "Okay? But for $50, they put it through a collection agency. They're disgusting.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "disgust",
+   "DeBERTa-v3 zero-shot": "disgust",
+   "Claude Haiku (LLM)": "disgust"
+  }
+ },
+ {
+  "id": 157,
+  "emotion": "disgust",
+  "text": "I guess I will pay you thieves.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "disgust"
+  }
+ },
+ {
+  "id": 158,
+  "emotion": "disgust",
+  "text": "It's $11.99. You bumped it 6 bucks because you're a bunch of thieves.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "disgust",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 159,
+  "emotion": "joy",
+  "text": "You got a beautiful voice. I love it. I love to take AIs. They're good stuff.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 160,
+  "emotion": "joy",
+  "text": "So glad I have you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 161,
+  "emotion": "joy",
+  "text": "They\u2014 they changed the interior, and it is\u2014 it is super nice truck. I'm super happy that we were able to get her into that.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 162,
+  "emotion": "joy",
+  "text": "Oh, thank you, thank you. I really appreciate it.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 163,
+  "emotion": "joy",
+  "text": "No, [name]. Thank you so much for calling me and letting me know.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 164,
+  "emotion": "joy",
+  "text": "I love it. Thank you so much.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 165,
+  "emotion": "joy",
+  "text": "Uh, no, thank you. You've been very helpful.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 166,
+  "emotion": "joy",
+  "text": "You already helped me. Excellent. God bless you. Bye-bye.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 167,
+  "emotion": "joy",
+  "text": "All right, that's great. That's great. Thank you. Bye-bye.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 168,
+  "emotion": "joy",
+  "text": "Yes, he did not. I'm glad you did.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 169,
+  "emotion": "joy",
+  "text": "We'll do that today. Thank you for all your help, man. We really appreciate it.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 170,
+  "emotion": "joy",
+  "text": "Two autos. You're so helpful.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 171,
+  "emotion": "joy",
+  "text": "Hope you have a fantastic day.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 172,
+  "emotion": "joy",
+  "text": "That would be amazing.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 173,
+  "emotion": "joy",
+  "text": "Have an awesome day.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 174,
+  "emotion": "joy",
+  "text": "but I'm glad that I have all the support.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 175,
+  "emotion": "joy",
+  "text": "No, you are amazing.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 176,
+  "emotion": "joy",
+  "text": "Thank God for that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 177,
+  "emotion": "joy",
+  "text": "Awesome. Have a great\u2014",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 178,
+  "emotion": "joy",
+  "text": "I'm glad to hear that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 179,
+  "emotion": "joy",
+  "text": "Thanks so much, and have a blessed day.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 180,
+  "emotion": "joy",
+  "text": "Ugh, thank you, thank you, thank you.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "disgust",
+   "DeBERTa-v3 zero-shot": "disgust",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 181,
+  "emotion": "joy",
+  "text": "Yes, please. That would be amazing.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 182,
+  "emotion": "joy",
+  "text": "Yeah. Appreciate that. That's a blessing.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "joy",
+   "Claude Haiku (LLM)": "joy"
+  }
+ },
+ {
+  "id": 183,
+  "emotion": "joy",
+  "text": "Yeah, that would be great.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 184,
+  "emotion": "joy",
+  "text": "That would be great, because I need someone I can talk to.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "sadness"
+  }
+ },
+ {
+  "id": 185,
+  "emotion": "surprise",
+  "text": "I never received it physically. A ticket on my vehicle, so I'm surprised, but I want to clear my name.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 186,
+  "emotion": "surprise",
+  "text": "How did that payment not come through? I'm surprised.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 187,
+  "emotion": "surprise",
+  "text": "This is something that is always auto-deducted from my account. I'm surprised it hasn't gone through so far.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 188,
+  "emotion": "surprise",
+  "text": "Oh, wow, yeah. How'd y'all know that?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 189,
+  "emotion": "surprise",
+  "text": "I had no idea that\u2014",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 190,
+  "emotion": "surprise",
+  "text": "I didn't\u2014 I didn't know that I got to pay that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 191,
+  "emotion": "surprise",
+  "text": "Uh, your, uh, the company debited my the, uh, the amount much earlier. I think it's 23, but I declared it 25, so you when you when I, uh, what do you call it, when I, uh, read your email, I was surprised because, uh, you, you're the office, uh, was unsuccessfully, what do you call that, paid.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 192,
+  "emotion": "surprise",
+  "text": "Well, I'd like to pay the bill if I have one, but I didn't know I had one.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 193,
+  "emotion": "surprise",
+  "text": "Oh, I didn't know that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 194,
+  "emotion": "surprise",
+  "text": "Are you serious? $20?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 195,
+  "emotion": "surprise",
+  "text": "Wow. I will. I'll call back.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 196,
+  "emotion": "surprise",
+  "text": "In 15 minutes? Oh my God. Okay.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 197,
+  "emotion": "surprise",
+  "text": "Oh my god, what, what is, the house is moving. What is going on?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 198,
+  "emotion": "surprise",
+  "text": "Oh, are you serious?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 199,
+  "emotion": "surprise",
+  "text": "Yeah, I'm surprised that you deduct that money from my account because I had an accident on 4 November, and my insurance has paid off the my financer, so I wonder why you're deducting this money from my account.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 200,
+  "emotion": "surprise",
+  "text": "Oh, wow, you're here.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 201,
+  "emotion": "surprise",
+  "text": "I didn't know that. Wait.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 202,
+  "emotion": "surprise",
+  "text": "Oh, wow, yeah. Uh, yeah.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 203,
+  "emotion": "surprise",
+  "text": "Are you\u2014are you kidding me? Why? Yes, I want to try again.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 204,
+  "emotion": "surprise",
+  "text": "I didn't know I had a debt. I thought everything was\u2014",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 205,
+  "emotion": "surprise",
+  "text": "No, I don't. I want to pay it off. I didn't even know I owed y'all that.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 206,
+  "emotion": "surprise",
+  "text": "I'm just acknowledging I got this bill. I didn't even know I owed this bill, okay? I tell you the truth.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 207,
+  "emotion": "surprise",
+  "text": "I can do a credit card, but I'm in the military and I didn't know that I had this toll that had went to credit. Is there anyone I can talk to?",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 208,
+  "emotion": "surprise",
+  "text": "I didn't know that I owed them.",
+  "strength": "mild",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 209,
+  "emotion": "neutral",
+  "text": "I'd like an itemized list of my billing.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 210,
+  "emotion": "neutral",
+  "text": "What\u2014 what do you have?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "surprise"
+  }
+ },
+ {
+  "id": 211,
+  "emotion": "neutral",
+  "text": "I'm setting up a payment plan.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 212,
+  "emotion": "neutral",
+  "text": "I'm sorry, this is, um, w-what was your name?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 213,
+  "emotion": "neutral",
+  "text": "I'm calling regarding something else.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 214,
+  "emotion": "neutral",
+  "text": "Yes, this is [name].",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 215,
+  "emotion": "neutral",
+  "text": "Are you sending me money?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 216,
+  "emotion": "neutral",
+  "text": "No. In a couple of weeks I might go ahead and pay it all.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 217,
+  "emotion": "neutral",
+  "text": "I need to speak to somebody.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 218,
+  "emotion": "neutral",
+  "text": "Customer service. Pay a bill.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 219,
+  "emotion": "neutral",
+  "text": "I want it blocked. Yes.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 220,
+  "emotion": "neutral",
+  "text": "Uh, can you speak Spanish?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 221,
+  "emotion": "neutral",
+  "text": "I don't have it right now.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 222,
+  "emotion": "neutral",
+  "text": "My current one or my old one?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 223,
+  "emotion": "neutral",
+  "text": "Yeah, I would like to speak to customer service. I want to know how my last payment was paid.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 224,
+  "emotion": "neutral",
+  "text": "Uh, I will be taking care of this, uh, when I get my pension check next at the end of the month.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 225,
+  "emotion": "neutral",
+  "text": "Is that the citation number?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 226,
+  "emotion": "neutral",
+  "text": "No, you're speaking with her mother.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 227,
+  "emotion": "neutral",
+  "text": "Uh, no. I need to pay it in installments.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 228,
+  "emotion": "neutral",
+  "text": "Yes, speak to a representative.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 229,
+  "emotion": "neutral",
+  "text": "May I speak to a representative?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 230,
+  "emotion": "neutral",
+  "text": "I have a question about my balance.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "fear",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 231,
+  "emotion": "neutral",
+  "text": "How about a license plate number?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 232,
+  "emotion": "neutral",
+  "text": "Pay with the card on file.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 233,
+  "emotion": "neutral",
+  "text": "What do I owe it for?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 234,
+  "emotion": "neutral",
+  "text": "Do you want me to start over?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 235,
+  "emotion": "neutral",
+  "text": "Which license plate is this?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 236,
+  "emotion": "neutral",
+  "text": "What is the balance?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 237,
+  "emotion": "neutral",
+  "text": "I need to know where this toll originated from.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 238,
+  "emotion": "neutral",
+  "text": "I would like for you to take care of the bill on my car before I do anything.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 239,
+  "emotion": "neutral",
+  "text": "Do you speak in Spanish?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 240,
+  "emotion": "neutral",
+  "text": "I have an attorney taking care of it.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 241,
+  "emotion": "neutral",
+  "text": "Um, account number is, um, the account.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 242,
+  "emotion": "neutral",
+  "text": "Hmm, that is my number. That's the only valid number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 243,
+  "emotion": "neutral",
+  "text": "Can I speak with someone?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 244,
+  "emotion": "neutral",
+  "text": "What are the other two accounts?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 245,
+  "emotion": "neutral",
+  "text": "Today, uh, tomorrow I will pay the minimum balance.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 246,
+  "emotion": "neutral",
+  "text": "No, I'm not interested with no temp credit.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 247,
+  "emotion": "neutral",
+  "text": "Yes, I am. Customer service, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 248,
+  "emotion": "neutral",
+  "text": "I don't have a reference ID number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 249,
+  "emotion": "neutral",
+  "text": "I'd like to take my debit card off of automatic payments.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 250,
+  "emotion": "neutral",
+  "text": "No, I want to speak to customer service.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 251,
+  "emotion": "neutral",
+  "text": "Um, I just wanted to make sure that my November payment was made.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 252,
+  "emotion": "neutral",
+  "text": "No, I need to speak to customer service.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "anger",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 253,
+  "emotion": "neutral",
+  "text": "Yes. Can you give me a moment?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 254,
+  "emotion": "neutral",
+  "text": "I'd like to switch to a, um, representative.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 255,
+  "emotion": "neutral",
+  "text": "Yes, I need a speak Spanish, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 256,
+  "emotion": "neutral",
+  "text": "Uh, both. I want to take care of both.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 257,
+  "emotion": "neutral",
+  "text": "Nobody's ordered anything online. I'm not expecting a delivery.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 258,
+  "emotion": "neutral",
+  "text": "Yes. Can I speak to someone please?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 259,
+  "emotion": "neutral",
+  "text": "Speak to a representative, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 260,
+  "emotion": "neutral",
+  "text": "I can pay it on the app.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 261,
+  "emotion": "neutral",
+  "text": "Can you repeat the balance?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 262,
+  "emotion": "neutral",
+  "text": "The payment is done?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 263,
+  "emotion": "neutral",
+  "text": "I've already talked to an agent about requesting it. He's taking care of it.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 264,
+  "emotion": "neutral",
+  "text": "Please continue with what?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 265,
+  "emotion": "neutral",
+  "text": "What's the amount of it?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 266,
+  "emotion": "neutral",
+  "text": "I can't pay that much.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 267,
+  "emotion": "neutral",
+  "text": "First, what is the license plate number that you're charging me about?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 268,
+  "emotion": "neutral",
+  "text": "I already sent it in the mail.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 269,
+  "emotion": "neutral",
+  "text": "What's this in reference to?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 270,
+  "emotion": "neutral",
+  "text": "Yes, okay. Am I waiting?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 271,
+  "emotion": "neutral",
+  "text": "I'm not understanding what you're saying.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 272,
+  "emotion": "neutral",
+  "text": "Am I speaking with a human being?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "disgust",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 273,
+  "emotion": "neutral",
+  "text": "Yes, I already do that.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 274,
+  "emotion": "neutral",
+  "text": "Are there any longer-term plans?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 275,
+  "emotion": "neutral",
+  "text": "[name].",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 276,
+  "emotion": "neutral",
+  "text": "Wait, wait. Is this call being recorded?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "fear"
+  }
+ },
+ {
+  "id": 277,
+  "emotion": "neutral",
+  "text": "I got a credit card because I had a card\u2014",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "joy",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 278,
+  "emotion": "neutral",
+  "text": "Yes, I would like to switch to that one, baby.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 279,
+  "emotion": "neutral",
+  "text": "Yes. Yeah, I'm here. You are talking about a debit card?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 280,
+  "emotion": "neutral",
+  "text": "I don't have a different number.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 281,
+  "emotion": "neutral",
+  "text": "Uh, I'm actually trying to figure out what you're calling, w-while you are sending me a message.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": null
+  }
+ },
+ {
+  "id": 282,
+  "emotion": "neutral",
+  "text": "No, I don't have the funds right now to do that.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 283,
+  "emotion": "neutral",
+  "text": "Well, what does this mean?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "surprise",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 284,
+  "emotion": "neutral",
+  "text": "I need your customer service people.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 285,
+  "emotion": "neutral",
+  "text": "Can I make partial payments?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 286,
+  "emotion": "neutral",
+  "text": "Okay. Talk to a representative, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 287,
+  "emotion": "neutral",
+  "text": "Can I\u2014 can I speak to a live agent?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": null
+  }
+ },
+ {
+  "id": 288,
+  "emotion": "neutral",
+  "text": "I am not speaking English, not too much. Okay.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 289,
+  "emotion": "neutral",
+  "text": "I already paid it through the actual mobility app.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 290,
+  "emotion": "neutral",
+  "text": "I'm not telling you my name.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 291,
+  "emotion": "neutral",
+  "text": "Thanks, [name]. What is this call regarding?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 292,
+  "emotion": "neutral",
+  "text": "Not English. I'm\u2014 my English is not good, sorry.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "sadness",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 293,
+  "emotion": "neutral",
+  "text": "Pay the whole thing.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 294,
+  "emotion": "neutral",
+  "text": "I want to speak with the customer service.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 295,
+  "emotion": "neutral",
+  "text": "I want to hear my other account.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "anger"
+  }
+ },
+ {
+  "id": 296,
+  "emotion": "neutral",
+  "text": "I need to speak to a representative.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "anger",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "anger",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 297,
+  "emotion": "neutral",
+  "text": "Yes. Um, can I get transferred?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 298,
+  "emotion": "neutral",
+  "text": "Say the address again, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 299,
+  "emotion": "neutral",
+  "text": "No, ma'am. Thank you.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 300,
+  "emotion": "neutral",
+  "text": "I don't know if I have a registered mobile number with you guys.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "surprise",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 301,
+  "emotion": "neutral",
+  "text": "Um, if I go on a payment plan, will the registration hold be taken off my car?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 302,
+  "emotion": "neutral",
+  "text": "No, mail it to me in writing or email it to me.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "surprise",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 303,
+  "emotion": "neutral",
+  "text": "Um, this is currently appealed. I won't be paying it today.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 304,
+  "emotion": "neutral",
+  "text": "This is her daughter on behalf of her.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 305,
+  "emotion": "neutral",
+  "text": "What is your pertaining to?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 306,
+  "emotion": "neutral",
+  "text": "I can give my, my, my insurance.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "joy",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 307,
+  "emotion": "neutral",
+  "text": "I'd like to speak to a representative, please.",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "sadness",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ },
+ {
+  "id": 308,
+  "emotion": "neutral",
+  "text": "Can you do that for me, please?",
+  "strength": "clear",
+  "text_models": {
+   "DistilRoBERTa-base \u00b7 j-hartmann": "fear",
+   "RoBERTa-large \u00b7 j-hartmann": "neutral",
+   "RoBERTa-large \u00b7 ONNX int8 (fast)": "neutral",
+   "DeBERTa-v3 zero-shot": "neutral",
+   "Claude Haiku (LLM)": "neutral"
+  }
+ }
+]

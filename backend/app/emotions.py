@@ -27,6 +27,20 @@ _E2V_TO_PAPER = {
 }
 _E2V_UNKNOWN = ("other", "<unk>", "unknown")
 
+# Every voice model in voice_models.CATALOG names emotions its own way: emotion2vec+ ("生气/angry"),
+# SenseVoice ("<|ANGRY|>", "EMO_UNKNOWN"), WavLM-MSP ("Angry", "Contempt"). These are all the spellings.
+_VOICE_TO_PAPER = {
+    **_E2V_TO_PAPER,
+    "happiness": "joy", "joy": "joy",
+    "sadness": "sadness",
+    "anger": "anger",
+    "fear": "fear",
+    "surprise": "surprise",
+    "disgust": "disgust",
+    "contempt": "disgust",  # WavLM-MSP's 8th class; the paper has no contempt, and it is closest to disgust
+}
+_VOICE_UNKNOWN = (*_E2V_UNKNOWN, "emo_unknown")
+
 
 @dataclass(frozen=True)
 class EmotionResult:
@@ -38,6 +52,7 @@ class EmotionResult:
     # | "manual" (caller supplied it, e.g. the scripted paper replay)
     source: str = "voice"
     parts: dict = field(default_factory=dict)  # for "voice+text": {"voice": {...}, "text": {...}}, what each one said
+    reader: str = ""  # which model produced the reading, e.g. "RoBERTa-large · j-hartmann"; see text_models.py / voice_models.py
 
     def to_dict(self) -> dict:
         out = {
@@ -48,6 +63,8 @@ class EmotionResult:
         }
         if self.parts:
             out["parts"] = self.parts
+        if self.reader:
+            out["reader"] = self.reader
         return out
 
 
@@ -59,13 +76,24 @@ def from_emotion2vec(labels: Sequence[str], scores: Sequence[float]) -> EmotionR
     on other/<unk> we have no usable signal, so we report neutral at the (low) confidence
     of what is left rather than inventing an emotion.
     """
+    return from_voice_scores(labels, scores)
+
+
+def from_voice_scores(labels: Sequence[str], scores: Sequence[float]) -> EmotionResult:
+    """Any voice model's scores, collapsed into the paper's 7 emotions (same rules as from_emotion2vec).
+
+    Two of a model's classes landing on one emotion (WavLM-MSP's disgust and contempt) are added together.
+    """
     raw: dict[str, float] = {}
     for label, score in zip(labels, scores):
-        raw[label.split("/")[-1].strip().lower()] = float(score)
+        name = str(label).split("/")[-1].strip().strip("<|>").strip().lower()
+        raw[name] = raw.get(name, 0.0) + float(score)
 
-    mapped = {paper: raw.get(e2v, 0.0) for e2v, paper in _E2V_TO_PAPER.items()}
+    mapped = {e: 0.0 for e in EMOTIONS}
+    for name, paper in _VOICE_TO_PAPER.items():
+        mapped[paper] += raw.get(name, 0.0)
     usable = sum(mapped.values())
-    unknown = sum(raw.get(k, 0.0) for k in _E2V_UNKNOWN)
+    unknown = sum(raw.get(k, 0.0) for k in _VOICE_UNKNOWN)
 
     if usable <= 0.0:
         return EmotionResult("neutral", 0.0, {e: 0.0 for e in EMOTIONS})
@@ -122,9 +150,14 @@ def fuse(voice: EmotionResult, text: EmotionResult) -> EmotionResult:
     blended = {e: v / total for e, v in blended.items()}
     top = max(EMOTIONS, key=lambda e: blended[e])
     parts = {
-        "voice": {"emotion": voice.label, "confidence": round(voice.confidence, 4), "source": voice.source},
+        "voice": {"emotion": voice.label, "confidence": round(voice.confidence, 4), "source": voice.source,
+                  "scores": {k: round(v, 4) for k, v in voice.scores.items()}},
         "text": {"emotion": text.label, "confidence": round(text.confidence, 4), "source": text.source},
     }
+    if voice.reader:
+        parts["voice"]["reader"] = voice.reader
+    if text.reader:
+        parts["text"]["reader"] = text.reader
     return EmotionResult(top, blended[top], blended, source="voice+text", parts=parts)
 
 

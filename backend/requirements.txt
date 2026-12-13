@@ -17,6 +17,8 @@ funasr>=1.1                # runs emotion2vec+
 modelscope>=1.14           # funasr model hub
 transformers>=4.40         # runs the text emotion model (typed text, and the words of spoken turns)
 huggingface_hub>=0.24
+onnxruntime>=1.17          # runs the ONNX int8 text model (also pulled in by faster-whisper)
+onnx>=1.15                 # needed once, to convert that model to ONNX and quantize it
 torch>=2.2
 torchaudio>=2.2
 numpy
